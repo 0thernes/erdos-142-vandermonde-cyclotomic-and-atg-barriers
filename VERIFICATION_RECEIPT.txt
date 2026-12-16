@@ -1,13 +1,13 @@
 ==============================================================================
-VERIFICATION RECEIPT -- erdos-142-vandermonde-cyclotomic-and-atg-barriers v1.0.0
+VERIFICATION RECEIPT -- erdos-142-vandermonde-cyclotomic-and-atg-barriers v1.0.1
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
 Affiliation: Independent Researcher, Spokane, Washington, USA
 Date: 2026-12-16
 Status: Preprint -- Not externally peer reviewed. Erdos Problem #142 remains OPEN.
 ==============================================================================
 
---- [1] PRIMARY ZERO-FLOAT PYTHON VERIFIER (verify.py --controls) ---
-[PRIMARY VERIFY PASS] Zero-float exact verification succeeded in 0.63s!
+--- [1] verify.py --controls ---
+[PRIMARY VERIFY PASS] Zero-float exact verification succeeded in 0.64s!
   pillar1_poly_identities: 26
   pillar2_one_poly_peels: 7
   pillar2_d8_p5_duals: 25
@@ -25,8 +25,8 @@ Status: Preprint -- Not externally peer reviewed. Erdos Problem #142 remains OPE
   [PASS] C6_3ap_containing_set: rejected as expected (Nullstellensatz Lagrange denominator mismatch at a=0)
 All 6/6 negative controls PASSED!
 
---- [2] BLIND INDEPENDENT ZERO-FLOAT PYTHON VERIFIER (verify_independent.py --controls) ---
-[INDEPENDENT VERIFY PASS] Zero-shared-code zero-float verification succeeded in 0.50s!
+--- [2] verify_independent.py --controls ---
+[INDEPENDENT VERIFY PASS] Zero-shared-code zero-float verification succeeded in 0.52s!
   indep_delta33_rays: 189847
   indep_tier6_squaring_bounds: 32
   indep_bruteforce_rankin_cuts: 152
@@ -41,7 +41,7 @@ All 6/6 negative controls PASSED!
   [PASS] B6_nullstellensatz_3ap_fail: rejected as expected (Set A=[0, 1, 3, 5] contains a nontrivial 3-AP (1, 3, 5)!)
 All 6/6 independent blind controls PASSED!
 
---- [3] LEAN 4.35.0 STRICT AXIOM AUDIT (lake env lean -DwarningAsError=true VerifyAxioms.lean) ---
+--- [3] lake env lean -DwarningAsError=true VerifyAxioms.lean ---
 'Solution.t1_repeated_root_and_vandermonde_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Solution.t2_one_poly_peeling_and_d8_d16_duals' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Solution.t3_first_complete_tier6_world_records' does not depend on any axioms
@@ -109,7 +109,7 @@ All 6/6 independent blind controls PASSED!
 'VandermondeATG.AdversarialTests.refutes_over_tight_c33_target' does not depend on any axioms
 'VandermondeATG.AdversarialTests.refutes_3ap_containing_set' depends on axioms: [propext, Classical.choice, Quot.sound]
 
---- [4] SIX-KERNEL INDEPENDENT VERIFICATION SUMMARY (lean/MULTI_KERNEL_AUDIT.json) ---
+--- [4] Local multi-kernel audit (lean/MULTI_KERNEL_AUDIT.json; run on v1.0.0, Lean sources unchanged in v1.0.1) ---
 1_lean_lake_build: {"ok": true, "rc": 0, "sec": 0.85}
 2_verify_axioms_strict: ok=True, rc=0, sec=0.73
 3_leanchecker_fresh: {"ok": true, "rc": 0, "sec": 47.79}
@@ -120,7 +120,9 @@ note_lean4lean: {"ok": true, "skipped": true, "reason": "upstream lean4lean bina
 7_nanoda_bin_rust: {"ok": true, "rc": 0, "sec": 3.4, "stdout": "Checked 2382 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"}
 8_live_tamper_rejected: {"ok": true, "rc": 1, "sec": 0.87}
 
---- [5] CLEAN-ROOM ARXIV TARBALL TECTONIC VERIFICATION ---
-dist/Donahue_2026_Vandermonde_Cyclotomic_ATG_Barriers.pdf: 941510 bytes (10 pages, 0 warnings/bad boxes)
-dist/arxiv_submission.tar.gz: 693402 bytes (4 members: main.tex + 3 PNGs; clean-room tectonic rc=0, 0 warnings)
+--- [5] v1.0.1 release artifacts ---
+dist/Donahue_2026_Vandermonde_Cyclotomic_ATG_Barriers.pdf: 941508 bytes sha256 ec576d028116d799a8024c2046e44d2efebb7283f5e2184c03eeedc212f239b2
+dist/arxiv_submission.tar.gz: 693398 bytes sha256 7af82c565f2960953df384e9eb7cd042c35259550925b0d68cbb7aa2665a20d5 (clean-room tectonic rebuild: 0 warnings)
+v1.0.1 changed only Table 2 prose cells k=45 and k=49 (paper/README) to match the Lean kernel and witness JSON.
+GitHub Actions v1.0.1: run 49820059216 success. SWHID: swh:1:snp:b7143b4038668d12f8ec7805dcb781f1ce712ee4
 ==============================================================================
