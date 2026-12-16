@@ -3,7 +3,7 @@
 **Author:** Alexander Stephen Donahue (`0thernes`) · Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Email:** `0_0@0thernes.art`  
 **Repository:** `https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers`  
-**Status:** Preprint (`v1.0.0`, 2026-12-16) — **Not externally peer reviewed.** Erdős Problem #142 remains **OPEN worldwide**.
+**Status:** Preprint (`v1.0.1`, 2026-12-16) — **Not externally peer reviewed.** Erdős Problem #142 remains **OPEN worldwide**.
 
 ---
 
@@ -21,9 +21,9 @@ This self-contained, zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX prepri
    - $C_{37..38} < 20.191938$ ($-40.51\%$)
    - $C_{39..42} < 20.010802$ ($-41.04\%$)
    - $C_{43..44} < 19.975909$ ($-41.15\%$)
-   - $C_{45} < 19.429799$ ($-42.75\%$)
+   - $C_{45} < 19.429800$ ($-42.75\%$)
    - $C_{46..48} < 18.730040$ ($-44.82\%$)
-   - $C_{49} < 18.234824$ ($-46.28\%$)
+   - $C_{49} < 18.286901$ ($-46.12\%$)
    - $C_{50..52} < 17.591584$ ($-48.17\%$)
    - $C_{53..56} < 17.249620$ ($-49.18\%$)
    - $C_{57..63} < 16.932148$ ($-50.11\%$)

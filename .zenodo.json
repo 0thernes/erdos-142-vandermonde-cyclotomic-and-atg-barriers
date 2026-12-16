@@ -2,7 +2,7 @@
   "title": "Repeated-Root Vandermonde-Cyclotomic Towers, First Tier-6 Lower Bounds (33 <= k <= 64), and Euclidean Spectral-Width Barriers for Erdős Problem #142",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-16",
   "description": "Zero-Mathlib, six-kernel-verified Lean 4.35.0 development and 10-page AMS-LaTeX preprint establishing six self-contained results for Erdős Problem #142: (1) repeated-root cyclotomic sum-of-squares lifting, the pure (z+1)^{floor(D/3)} exponential barrier, and the constructive Vandermonde-Hadamard tower yielding an elementary explicit proof of C_k = O(k^{2/5} (log k)^2); (2) one-polynomial non-unimodular peeling and higher-power slicing certifying rho_8 >= 1/34 (k >= 46), rho_8 >= 1/26 (k >= 49), and the exact period-3 ceiling rho_16 >= 1/6561 (k >= 50) via a single universal shift-invariant dual; (3) the first complete sharpened Tier-6 world-record table for all 32 lengths 33 <= k <= 64 (C_33 < 21.090997 down to C_64 < 16.139458, -52.45% vs O'Bryant 33.941125); (4) the exact Gaussian spectral width of Rankin codes, Reed-Solomon duality, universal pairwise-distance/order-statistic identity, and the sharp k >= 4 Euclidean no-go wall; (5) the universal quadratic k-AP degeneration telescope, two-phase circuit detour, and noisy cap-set slice-rank rigidity; and (6) the [SAC] I(2,8) scale-window enclosure, two-leaf T/3 conservation, and a universal constructive Weak Nullstellensatz Bezout certificate for finite 3-AP-free sets.",
   "creators": [
