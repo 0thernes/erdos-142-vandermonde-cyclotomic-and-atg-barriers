@@ -1,0 +1,32 @@
+name: Release Checksums & SLSA Provenance Attestation
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage release bundle and generate SHA256SUMS
+        run: |
+          mkdir -p release-dist
+          cp dist/Donahue_2026_Vandermonde_Cyclotomic_ATG_Barriers.pdf release-dist/
+          cp dist/arxiv_submission.tar.gz release-dist/
+          cp CHECKSUMS.sha256 release-dist/
+          cp VERIFICATION_RECEIPT.txt release-dist/
+          cp CITATION.cff release-dist/
+          (cd release-dist && sha256sum * > SHA256SUMS)
+          cat release-dist/SHA256SUMS
+      - name: Generate Sigstore SLSA build provenance attestations
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: release-dist/*

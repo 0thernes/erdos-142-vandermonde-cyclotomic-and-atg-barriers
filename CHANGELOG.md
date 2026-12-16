@@ -1,0 +1,18 @@
+# CHANGELOG
+
+All notable changes to `erdos-142-vandermonde-cyclotomic-and-atg-barriers` are documented in this file.
+
+## [1.0.2] - 2026-12-16
+### Added & Hardened (Build Standard v1.2.0 Compliance)
+- Added full Build Standard v1.2.0 manifest and documentation stack (`repo.yaml`, `repo-standard.schema.json`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/build-standard.mdc`, `llms.txt`, `llms-full.txt`, `justfile`, `.editorconfig`, `docs/architecture.md`, `docs/configuration.md`, `docs/operations.md`, `docs/threat-model.md`, `docs/faq.md`, `docs/glossary.md`, `docs/run-log.md`, `docs/adr/0001..0002`, `docs/reviews/`, `docs/media/social-preview.svg`, `.github/ISSUE_TEMPLATE/`, `.github/labels.tsv`).
+- Added formal pytest/hypothesis test suite under `tests/test_suite.py` wrapping `verify.py --controls` and `verify_independent.py --controls` plus `ruff` / `mypy` static-analysis CI job (ubuntu/windows/macos) and tag-triggered SLSA release workflow.
+- Updated `CHECKSUMS.sha256` and `VERIFICATION_RECEIPT.txt`.
+
+## [1.0.1] - 2026-12-16
+### Fixed
+- Aligned two prose cells in Table 2 of `paper/main.tex` and `README.md` (`C_{45} < 19.429800` and `C_{49} < 18.286901`, `-46.12%`) verbatim with `lean/VandermondeATG/Tier6Bounds.lean` and `witness_vandermonde_atg.json`.
+- Corrected honest asymptotic framing in `CLAIMS.md`, `README.md`, and `LIMITATIONS.md` acknowledging `ZachL111`'s unformalized polylogarithmic rate claim (`rankin-constants`) while retaining our explicit elementary constructive proof of $C_k = O(k^{2/5}(\log k)^2)$.
+
+## [1.0.0] - 2026-12-16
+### Added
+- Initial release: zero-Mathlib Lean 4.35.0 formalization across 6 self-contained pillars (39 audited declarations, passed 6 ABI-compatible checkers + live `sorry`-tamper rejection), dual zero-float Python `Fraction` verifiers (`12/12` controls rejected), and 10-page 0-warning AMS-LaTeX preprint.

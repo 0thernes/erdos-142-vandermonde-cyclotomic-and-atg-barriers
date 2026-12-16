@@ -54,3 +54,12 @@ cd /tmp/arxiv_rebuild
 tectonic -X compile main.tex
 ```
 Expected result: 10-page PDF with `0` LaTeX warnings, `0` overfull/underfull boxes, and `0` undefined references.
+
+---
+
+## 3. Replication Log
+
+| Date | Environment | Scope & Checks Executed | Result |
+| :--- | :--- | :--- | :--- |
+| 2026-12-16 | Windows 11 + Python 3.13 + Lean 4.35.0 + local 6-kernel suite | `verify.py --controls` (6/6), `verify_independent.py --controls` (6/6), `lake build`, `VerifyAxioms.lean -DwarningAsError=true`, `leanchecker`, `leanchecker-paranoid`, `con-leche`, `con-ron`, Rust `nanoda_bin` (2,382 decls), live `sorry`-tamper rejection | **PASS** |
+| 2026-12-16 | GitHub Actions `ubuntu-latest` (`49820059216`, `49829280349`) | `verify.py --controls`, `verify_independent.py --controls`, `lake build`, `VerifyAxioms.lean -DwarningAsError=true`, forbidden-token scan, `sha256sum -c CHECKSUMS.sha256` | **PASS** |

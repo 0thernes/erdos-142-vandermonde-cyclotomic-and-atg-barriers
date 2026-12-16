@@ -72,3 +72,31 @@ jobs:
 
       - name: Verify SHA-256 Checksums
         run: sha256sum -c CHECKSUMS.sha256
+
+  cross-os-and-static:
+    name: Cross-OS Pytest, Linters & Secret Scan (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test and lint tools (report-only)
+        run: python -m pip install pytest hypothesis ruff mypy
+      - name: Run pytest & hypothesis test suite
+        run: python -m pytest -v tests/
+      - name: Report-only ruff and mypy checks
+        if: runner.os == 'ubuntu-latest'
+        run: |
+          ruff check verify.py verify_independent.py tests/ || true
+          mypy --ignore-missing-imports verify.py verify_independent.py tests/ || true
+      - name: Gitleaks report-only secret scan
+        if: runner.os == 'ubuntu-latest'
+        uses: gitleaks/gitleaks-action@v2
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

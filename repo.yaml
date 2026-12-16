@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+standard: "1.2.0"
+name: "erdos-142-vandermonde-cyclotomic-and-atg-barriers"
+description: "Zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint establishing repeated-root Vandermonde-cyclotomic towers, first Tier-6 lower bounds (33 <= k <= 64), and ATG Euclidean spectral-width barriers for Erdos Problem #142."
+owner: "Alexander Stephen Donahue (0thernes)"
+year: "2026"
+project_type: research
+stack: [python, other]
+flags:
+  public: true
+  package: false
+  visual: false
+  ui: false
+  native: false
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: false
+  experimental: false
+  ml: false
+  formal: true
+items:
+  A01: {status: done, evidence: "README.md"}
+  A02: {status: done, evidence: "README.md CI/status/Lean/license badge ribbon"}
+  A03: {status: done, evidence: "README.md Quickstart"}
+  A04: {status: done, evidence: "README.md Usage Examples"}
+  A05: {status: n/a, note: "Research proof repository; figures are in paper/figures/"}
+  A06: {status: done, evidence: "LICENSE and LICENSE-DOCS"}
+  A07: {status: done, evidence: "CHANGELOG.md"}
+  A08: {status: done, evidence: "VERSION matches CHANGELOG.md and CITATION.cff"}
+  A09: {status: done, evidence: "tests/test_suite.py, verify.py --controls, verify_independent.py --controls"}
+  A10: {status: done, evidence: ".github/workflows/verify.yml"}
+  A11: {status: done, evidence: ".github/workflows/release.yml triggers on v* tags"}
+  A12: {status: done, evidence: ".gitignore"}
+  A13: {status: done, evidence: ".gitattributes and .editorconfig"}
+  A14: {status: done, evidence: "CONTRIBUTING.md"}
+  A15: {status: done, evidence: "CODE_OF_CONDUCT.md"}
+  A16: {status: done, evidence: "SECURITY.md"}
+  A17: {status: done, evidence: "SUPPORT.md"}
+  A18: {status: done, evidence: ".github/ISSUE_TEMPLATE/{bug,feature,question,config}.yml; no PR template (R4)"}
+  A19: {status: done, evidence: "GitHub About description and topics configured via gh repo edit"}
+  A20: {status: done, evidence: "docs/architecture.md"}
+  A21: {status: done, evidence: "docs/adr/0001-zero-mathlib-and-dual-verifiers.md and docs/adr/0002-slicing-and-one-poly-peeling.md"}
+  A22: {status: done, evidence: "CITATION.cff"}
+  A23: {status: done, evidence: "main branch with verified Alexander Stephen Donahue commits"}
+  A24: {status: done, evidence: "Zero secrets, build caches, .env, or >5 MB files"}
+  A25: {status: done, evidence: ".github/workflows/verify.yml matrix covers ubuntu-latest, windows-latest, macos-latest"}
+  A26: {status: done, evidence: "docs/media/social-preview.svg"}
+  A27: {status: n/a, note: "Static GitHub Pages not needed for standalone preprint repo; PDF & tarball live in Releases and 0thernes-research-archive Pages portal"}
+  A28: {status: n/a, note: "Zero external Python package dependencies; pure stdlib verifiers"}
+  A29: {status: done, evidence: "ROADMAP.md"}
+  A30: {status: done, evidence: ".github/labels.tsv"}
+  A31: {status: done, evidence: "justfile"}
+  A32: {status: done, evidence: "AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, llms-full.txt"}
+  A33: {status: done, evidence: "docs/configuration.md"}
+  A34: {status: n/a, note: "Not a running server or daemon"}
+  A35: {status: done, evidence: "docs/operations.md"}
+  A36: {status: n/a, note: "Research proof repository, not deployed"}
+  A37: {status: n/a, note: "Mathematical/formal proofs; no speed benchmarks claimed"}
+  A38: {status: n/a, note: "No application UI"}
+  A39: {status: done, evidence: "NOTICE and THIRD_PARTY_NOTICES.md"}
+  A40: {status: n/a, note: "Deterministic verification scripts make zero runtime AI API calls"}
+  A41: {status: n/a, note: "Standalone formalization & preprint"}
+  A42: {status: done, evidence: "README.md Maintenance Status & repostatus badge"}
+  A43: {status: n/a, note: "Not an installable library package"}
+  A44: {status: done, evidence: "docs/faq.md and docs/glossary.md"}
+  A45: {status: n/a, note: "Zero personal data collected or stored"}
+  B01: {status: done, evidence: "justfile reproduce target and REPLICATION.md"}
+  B02: {status: done, evidence: "lean/lean-toolchain and lean/lake-manifest.json"}
+  B03: {status: done, evidence: "Zero-float integer/Fraction arithmetic and deterministic CHECKSUMS.sha256"}
+  B04: {status: done, evidence: "CLAIMS.md"}
+  B05: {status: done, evidence: "CLAIMS.md C1-C6 mapped directly to PalomarSolution theorems and verify.py assertions"}
+  B06: {status: done, evidence: "12/12 adversarial negative controls + lean/AdversarialTests.lean + live sorry tamper test"}
+  B07: {status: done, evidence: "tests/test_suite.py asserts exact k=45/k=49 Table 2 values matching witness JSON"}
+  B08: {status: done, evidence: "witness_vandermonde_atg.json and CHECKSUMS.sha256"}
+  B09: {status: n/a, note: "No HTTP API"}
+  B10: {status: done, evidence: "tests/test_suite.py uses hypothesis property checks"}
+  B11: {status: done, evidence: "Differential comparison between verify.py and zero-shared-code verify_independent.py"}
+  B12: {status: done, evidence: "Independent local 6-kernel Lean oracle check (leanchecker, con-leche, con-ron, nanoda_bin)"}
+  B13: {status: done, evidence: "Adversarial corruption controls & live sorry-injection mutant test"}
+  B14: {status: done, evidence: "verify.py / verify_independent.py re-run invariance and clean-room tarball rebuild invariance"}
+  B15: {status: n/a, note: "No C/C++/asm code"}
+  B16: {status: n/a, note: "No C/C++/asm code"}
+  B17: {status: done, evidence: "ruff report-only step in .github/workflows/verify.yml"}
+  B18: {status: done, evidence: "mypy report-only + Lean strict autoImplicit=false in .github/workflows/verify.yml"}
+  B19: {status: n/a, note: "Single-threaded deterministic verification"}
+  B20: {status: n/a, note: "100% zero-float Fraction/integer verification core"}
+  B21: {status: n/a, note: "Not a networked service"}
+  B22: {status: done, evidence: "Zero-Mathlib Lean 4.35.0 specification and proofs under lean/"}
+  B23: {status: n/a, note: "Theorem proving in Lean 4 rather than TLA+/Alloy protocol model checking"}
+  B24: {status: done, evidence: "All computational certificates verified inside Lean 4 kernel"}
+  B25: {status: n/a, note: "Pure Python + Lean 4, no C/Rust target code"}
+  B26: {status: n/a, note: "No speed benchmarks claimed"}
+  B27: {status: n/a, note: "No runtime performance targets"}
+  B28: {status: n/a, note: "Deterministic mathematical theorems, not randomized trials"}
+  B29: {status: n/a, note: "Exact deterministic proofs"}
+  B30: {status: n/a, note: "Exact deterministic proofs"}
+  B31: {status: n/a, note: "Exact deterministic proofs"}
+  B32: {status: n/a, note: "Exact deterministic proofs"}
+  B33: {status: n/a, note: "No ML models"}
+  B34: {status: n/a, note: "No runtime AI calls"}
+  B35: {status: done, evidence: "gitleaks report-only secret scan in .github/workflows/verify.yml"}
+  B36: {status: done, evidence: "docs/threat-model.md"}
+  B37: {status: done, evidence: "CHECKSUMS.sha256 verified in CI and SHA256SUMS generated in release.yml"}
+  B38: {status: done, evidence: ".github/workflows/release.yml uses actions/attest-build-provenance"}
+  B39: {status: n/a, note: "witness_vandermonde_atg.json hashed directly in CHECKSUMS.sha256"}
+  B40: {status: done, evidence: "docs/run-log.md"}
+  B41: {status: done, evidence: "LIMITATIONS.md"}
+  B42: {status: done, evidence: "CLAIMS.md explicitly states refutation conditions and ZachL111 asymptotic comparison"}
+  B43: {status: done, evidence: "REPLICATION.md"}
+  B44: {status: done, evidence: "REPLICATION.md Replication Log table"}
+  B45: {status: done, evidence: "docs/reviews/2026-12-16-internal-audit.md"}

@@ -1,0 +1,25 @@
+name: Bug or Verification Finding
+description: Report a witness mismatch, Lean statement gap, or documentation error using a Build Standard finding class.
+labels: ["triage"]
+body:
+  - type: dropdown
+    id: finding_class
+    attributes:
+      label: Finding class
+      description: See docs/glossary.md for definitions.
+      options:
+        - "bug: code does something different from its spec or intent"
+        - "error: wrong number, claim, doc, config, version, build or command"
+        - "issue: works and is not wrong, but is unclear or fragile"
+        - "gap: something required or expected is missing"
+        - "hole: missing check or safeguard"
+        - "blindspot: unexamined failure mode or assumption"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      placeholder: Paste exact command and output.
+    validations:
+      required: true

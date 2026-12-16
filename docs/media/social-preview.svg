@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Erdos 142 Vandermonde-Cyclotomic Towers, First Tier-6 Bounds (33 <= k <= 64), and ATG Spectral Barriers">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#0f2936"/>
+      <stop offset="100%" stop-color="#0f5132"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect x="56" y="52" width="1168" height="536" rx="18" fill="none" stroke="#14b8a6" stroke-width="2" stroke-opacity="0.5"/>
+  <text x="96" y="136" fill="#5eead4" font-family="monospace" font-size="22" font-weight="bold">0thernes / erdos-142-vandermonde-cyclotomic-and-atg-barriers</text>
+  <text x="96" y="216" fill="#ffffff" font-family="sans-serif" font-size="40" font-weight="bold">Vandermonde-Cyclotomic Towers,</text>
+  <text x="96" y="270" fill="#ffffff" font-family="sans-serif" font-size="40" font-weight="bold">First Tier-6 Bounds (33 &lt;= k &lt;= 64),</text>
+  <text x="96" y="324" fill="#ffffff" font-family="sans-serif" font-size="40" font-weight="bold">&amp; ATG Euclidean Spectral Barriers</text>
+  <text x="96" y="405" fill="#cbd5e1" font-family="monospace" font-size="24">C_33 &lt; 21.090997 (-37.86%)  ...  C_64 &lt; 16.139458 (-52.45%)</text>
+  <text x="96" y="448" fill="#cbd5e1" font-family="monospace" font-size="24">Zero-Mathlib Lean 4.35.0  |  6 Checkers  |  12/12 Blind Python Controls</text>
+  <text x="96" y="532" fill="#94a3b8" font-family="sans-serif" font-size="20">Alexander Stephen Donahue  |  ORCID 0009-0006-8168-9648  |  Preprint (Not Peer Reviewed; Erdos #142 Open)</text>
+</svg>

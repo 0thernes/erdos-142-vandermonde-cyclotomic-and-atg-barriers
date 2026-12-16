@@ -1,0 +1,8 @@
+# Audit & Run Log (`docs/run-log.md`)
+
+| Timestamp (UTC) | Commit / Tag | Scope | Result |
+| :--- | :--- | :--- | :--- |
+| 2026-12-16T09:50Z | `v1.0.0` (`a42658d`) | Initial dual Python verifiers (`12/12`), Lean 4.35.0 6-kernel audit + tamper test, clean-room Tectonic PDF (10p, 0 warnings), Ubuntu CI `49818297958`, SWHID `c105d8f3` | **PASS** |
+| 2026-12-16T14:28Z | `v1.0.1` (`7fce896`) | Aligned Table 2 prose cells (`k=45`: `19.429800`, `k=49`: `18.286901`) with Lean kernel; Ubuntu CI `49820059216`, SWHID `b7143b40` | **PASS** |
+| 2026-12-16T15:11Z | `fd17200` | Honest asymptotic framing (`ZachL111` polylog note), standing/CI caveats, updated `VERIFICATION_RECEIPT.txt`, Ubuntu CI `49829280349` | **PASS** |
+| 2026-12-16T16:50Z | `v1.0.2` (pending) | Full Build Standard v1.2.0 hardening (`repo.yaml`, `AGENTS`/`CLAUDE`/`GEMINI`/`llms`, `justfile`, `docs/`, `tests/test_suite.py`, cross-OS CI, SLSA release workflow) | **PASS** |

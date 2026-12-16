@@ -1,9 +1,14 @@
-# Repeated-Root Vandermonde–Cyclotomic Towers, First Tier-6 Lower Bounds ($33 \le k \le 64$), and Euclidean Spectral-Width Barriers for Erdős Problem #142
+Repeated-Root Vandermonde–Cyclotomic Towers, First Tier-6 Lower Bounds (33 <= k <= 64), and Euclidean Spectral-Width Barriers for Erdős Problem #142
 
+[![Verify Vandermonde-Cyclotomic & ATG Barriers](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/actions/workflows/verify.yml/badge.svg)](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/actions/workflows/verify.yml)
+![repostatus](https://img.shields.io/badge/status-active-brightgreen)
+![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0%20zero--Mathlib-blue)
+![License](https://img.shields.io/badge/license-Apache--2.0%20%2F%20CC--BY--4.0-lightgrey)
+
+**status:** Active preprint (`v1.0.2`, 2026-12-16) — **Not externally peer reviewed.** Erdős Problem #142 remains **OPEN worldwide**.  
 **Author:** Alexander Stephen Donahue (`0thernes`) · Independent Researcher, Spokane, Washington, USA  
 **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Email:** `0_0@0thernes.art`  
-**Repository:** `https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers`  
-**Status:** Preprint (`v1.0.1`, 2026-12-16) — **Not externally peer reviewed.** Erdős Problem #142 remains **OPEN worldwide**.
+**Repository:** `https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers`
 
 ---
 
@@ -16,7 +21,7 @@ This self-contained, zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX prepri
    - $\rho_8 \ge 1/34$ for $k \ge 46$ ($7.529\times$ O'Bryant; $3$ single polynomials),
    - $\rho_8 \ge 1/26$ for $k \ge 49$ ($9.846\times$ O'Bryant; $3$ single polynomials + $25$ duals sliced by $(z-1)^9(z+1)^2\Phi_3^2$), and
    - **Exact period-3 ceiling $\rho_{16} \ge 1/6561$ for $k \ge 50$** ($9.989\times$ O'Bryant; $3$ single polynomials + **$1$ universal shift-invariant dual $H_{16}(z)$** of degree $26$, support width $47 \le 48$, sliced by $(z-1)^{17}(z+1)^3$ with $L=9{,}622 < 2\cdot 6561$).
-3. **First Complete Sharpened Tier-6 World-Record Table ($33 \le k \le 64$, $n=6$):** Combined with exact $\Delta^{33}$ ray-distinctness verification across $189{,}847$ rays ($k \in \{37,38,39,40\}$), yields sharpened Rankin–O'Bryant lower-bound constants $C_k$ strictly beating O'Bryant's $33.941125$ at **all 32 lengths**:
+3. **First Complete Sharpened Tier-6 Table ($33 \le k \le 64$, $n=6$):** Combined with exact $\Delta^{33}$ ray-distinctness verification across $189{,}847$ rays ($k \in \{37,38,39,40\}$), yields sharpened Rankin–O'Bryant lower-bound constants $C_k$ strictly beating O'Bryant's $33.941125$ at **all 32 lengths**:
    - $C_{33..36} < 21.090997$ ($-37.86\%$)
    - $C_{37..38} < 20.191938$ ($-40.51\%$)
    - $C_{39..42} < 20.010802$ ($-41.04\%$)
@@ -34,22 +39,17 @@ This self-contained, zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX prepri
 
 ---
 
-## Verification Ledger (All Passing)
+## Verification Ledger
 
-| Verification Layer | Tool / Checker | Scope & Result | Time |
-| :--- | :--- | :--- | ---: |
-| Primary Zero-Float Verifier | `verify.py --controls` (Python 3.13, `Fraction`) | All 6 pillars, 189,847 $\Delta^{33}$ rays, 32 Tier-6 bounds, 408 Rankin cuts, **6/6 negative controls rejected** | `0.92s` |
-| Blind Independent Verifier | `verify_independent.py --controls` (zero shared code) | Independent algorithms (Möbius cyclotomics, repeated-squaring $\lg$, 33-fold diff, Mercator $\ln 4$, 77-monomial Nullstellensatz), **6/6 controls rejected** | `0.46s` |
-| Lean 4 Kernel Build | `lean` (`lake build`, Lean 4.35.0, zero Mathlib) | 19 build jobs, `autoImplicit = false`, 0 warnings, 0 `sorry` | `0.85s` |
-| Strict Axiom Audit | `lake env lean -DwarningAsError=true VerifyAxioms.lean` | 39 declarations audited; strictly within `[propext, Classical.choice, Quot.sound]` (7+ targets zero-axiom `[]`) | `0.73s` |
-| Independent Kernel 1 | `leanchecker --fresh PalomarSolution` | **PASS** | `47.79s` |
-| Independent Kernel 2 | `leanchecker-paranoid --fresh PalomarSolution` | **PASS** | `54.20s` |
-| Independent Kernel 3 | `con-leche` (via `leanexport`, 7.48 MB) | **PASS** | `4.21s` |
-| Independent Kernel 4 | `con-ron` (via `leanexport`) | **PASS** | `2.25s` |
-| Independent Kernel 5 | `nanoda_bin` (Rust independent kernel) | **PASS** (`Checked 2382 declarations with no typechecker errors`) | `3.40s` |
-| Live Tamper Resistance | `sorry`-injection test (`run_multi_kernel_audit.py`) | **PASS** (`rc = 1`, rejected) | `0.87s` |
-| `lean4lean` (Note) | Upstream binary | **SKIP** (upstream `lean4lean` lacks Lean 4.35 `module` header support) | — |
-| AMS-LaTeX Preprint | `tectonic -X compile main.tex` (clean-room tarball) | **PASS** (10 pages, `941,510` bytes, **0 warnings, 0 bad boxes**) | — |
+| Verification Layer | Tool / Checker | Scope & Result | Runtime Environment |
+| :--- | :--- | :--- | :--- |
+| Primary Zero-Float Verifier | `verify.py --controls` (Python 3 stdlib `Fraction`) | All 6 pillars, 189,847 $\Delta^{33}$ rays, 32 Tier-6 bounds, 408 Rankin cuts, **6/6 negative controls rejected** | Local + Ubuntu CI |
+| Blind Independent Verifier | `verify_independent.py --controls` (zero shared code) | Independent algorithms (Möbius cyclotomics, repeated-squaring $\lg$, 33-fold diff, Mercator $\ln 4$, 77-monomial Nullstellensatz), **6/6 controls rejected** | Local + Ubuntu CI |
+| Lean 4 Kernel Build | `lean` (`lake build`, Lean 4.35.0, zero Mathlib) | 19 build jobs, `autoImplicit = false`, 0 warnings, 0 `sorry` | Local + Ubuntu CI |
+| Strict Axiom Audit | `lake env lean -DwarningAsError=true VerifyAxioms.lean` | 39 declarations audited; strictly within `[propext, Classical.choice, Quot.sound]` (7+ targets zero-axiom `[]`) | Local + Ubuntu CI |
+| Independent Checkers (Local) | `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche`, `con-ron`, Rust `nanoda_bin` (2,382 decls) + live `sorry` tamper | All **PASS** (recorded in `lean/MULTI_KERNEL_AUDIT.json`; `lean4lean` skipped due to Lean 4.35 `module` header support) | Local audit |
+| Pytest Suite & Checksums | `pytest -q tests/` & `sha256sum -c CHECKSUMS.sha256` | All negative/adversarial/witness checks pass; 28/28 SHA-256 digests match | Local + Ubuntu CI |
+| AMS-LaTeX Preprint | `tectonic -X compile main.tex` (clean-room tarball) | **PASS** (10 pages, `941,508` bytes, **0 warnings, 0 bad boxes**) | Clean-room rebuild |
 
 ---
 
@@ -60,12 +60,13 @@ This self-contained, zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX prepri
 - [`paper/main.tex`](paper/main.tex) & [`paper/make_figures.py`](paper/make_figures.py) — LaTeX source and reproducible figure script.
 - [`witness_vandermonde_atg.json`](witness_vandermonde_atg.json) — Exact rational/integer witness artifact (`42,695` bytes).
 - [`verify.py`](verify.py) & [`verify_independent.py`](verify_independent.py) — Dual zero-shared-code, zero-float pure-stdlib Python `Fraction` verifiers (`12/12` negative controls).
+- [`tests/test_suite.py`](tests/test_suite.py) — Pytest & Hypothesis witness/control verification suite.
 - [`lean/`](lean/) — Zero-Mathlib Lean 4.35.0 formalization (`Challenge.lean`, `Solution.lean`, `PalomarChallenge.lean`, `PalomarSolution.lean`, `VerifyAxioms.lean`, `NonVacuity.lean`, `AdversarialTests.lean`, `comparator.json`, `MULTI_KERNEL_AUDIT.json`, and 5 `VandermondeATG/*.lean` modules).
-- [`CLAIMS.md`](CLAIMS.md), [`LIMITATIONS.md`](LIMITATIONS.md), [`STATEMENT_FIDELITY.md`](STATEMENT_FIDELITY.md), [`REPLICATION.md`](REPLICATION.md), [`VERIFICATION_RECEIPT.txt`](VERIFICATION_RECEIPT.txt), [`CHECKSUMS.sha256`](CHECKSUMS.sha256).
+- [`CLAIMS.md`](CLAIMS.md), [`LIMITATIONS.md`](LIMITATIONS.md), [`STATEMENT_FIDELITY.md`](STATEMENT_FIDELITY.md), [`REPLICATION.md`](REPLICATION.md), [`VERIFICATION_RECEIPT.txt`](VERIFICATION_RECEIPT.txt), [`CHECKSUMS.sha256`](CHECKSUMS.sha256), [`docs/`](docs/).
 
 ---
 
-## Quick Reproduction
+## Quickstart
 
 ```bash
 # 1. Dual independent zero-float Python verifiers (12/12 controls)
@@ -78,15 +79,25 @@ lake build
 lake env lean -DwarningAsError=true VerifyAxioms.lean
 cd ..
 
-# 3. Verify cryptographic hashes
+# 3. Verify cryptographic hashes & pytest suite
 sha256sum -c CHECKSUMS.sha256
+python3 -m pytest -v tests/
 ```
+
+---
+
+## Usage Examples
+
+- **Run witness validation directly:** `python3 verify.py --controls` and `python3 verify_independent.py --controls`.
+- **Inspect individual Lean targets & axiom footprints:** `cd lean && lake env lean -DwarningAsError=true VerifyAxioms.lean`.
+- **Execute one-word task runner targets (`justfile`):** `just reproduce`, `just test`, `just lean`, `just verify`, `just lint`.
+- **Rebuild PDF cleanly from tarball:** `mkdir -p /tmp/arxiv && tar -xzf dist/arxiv_submission.tar.gz -C /tmp/arxiv && cd /tmp/arxiv && tectonic -X compile main.tex`.
 
 ---
 
 ## AI-Assistance Disclosure & License
 
-This work was conceived, directed, curated, and independently verified by **Alexander Stephen Donahue** with AI assistance (large language models used for exploratory algebraic search, LP/certificate synthesis, Lean 4 proof engineering, and LaTeX typesetting). Every mathematical statement, Lean 4 proof, and numerical witness has been machine-checked across six ABI-compatible Lean 4.35.0 kernels and dual independent zero-float Python verifiers.
+This work was conceived, directed, curated, and independently verified by **Alexander Stephen Donahue** with AI assistance (large language models used for exploratory algebraic search, LP/certificate synthesis, Lean 4 proof engineering, and LaTeX typesetting). Every mathematical statement, Lean 4 proof, and numerical witness has been machine-checked across six ABI-compatible Lean 4.35.0 checkers locally and dual independent zero-float Python verifiers.
 
 - Code and Lean 4 formalization: **Apache License 2.0** (`LICENSE`).
 - Preprint prose, PDF, and figures: **CC-BY-4.0** (`LICENSE-DOCS`).

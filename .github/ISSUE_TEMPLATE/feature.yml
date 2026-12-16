@@ -1,0 +1,14 @@
+name: Enhancement or Tighter Bound
+description: Suggest a tighter Tier-6/Tier-7 bound, additional Lean formalization, or verification improvement.
+labels: ["triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Motivation and mathematical scope
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed addition

@@ -2,6 +2,7 @@
 lean/.lake/
 paper/build/
 __pycache__/
+.pytest_cache/
 *.pyc
 *.pyo
 *.aux

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this preprint, witness data, or Lean 4 formalization, please cite it as below."
 title: "Repeated-Root Vandermonde-Cyclotomic Towers, First Tier-6 Lower Bounds (33 <= k <= 64), and Euclidean Spectral-Width Barriers for Erdos Problem #142"
-version: "1.0.1"
+version: "1.0.2"
 date-released: "2026-12-16"
 authors:
   - family-names: "Donahue"

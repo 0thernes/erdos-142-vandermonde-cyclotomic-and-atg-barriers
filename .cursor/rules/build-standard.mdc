@@ -1,0 +1,6 @@
+---
+description: Canonical Build Standard rules for erdos-142-vandermonde-cyclotomic-and-atg-barriers
+alwaysApply: true
+---
+
+Read and obey `AGENTS.md` before making changes to proofs, verifiers, LaTeX prose, or checksum manifests.
