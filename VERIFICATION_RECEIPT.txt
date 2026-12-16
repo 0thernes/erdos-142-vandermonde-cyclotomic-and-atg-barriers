@@ -1,0 +1,126 @@
+==============================================================================
+VERIFICATION RECEIPT -- erdos-142-vandermonde-cyclotomic-and-atg-barriers v1.0.0
+Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)
+Affiliation: Independent Researcher, Spokane, Washington, USA
+Date: 2026-12-16
+Status: Preprint -- Not externally peer reviewed. Erdos Problem #142 remains OPEN.
+==============================================================================
+
+--- [1] PRIMARY ZERO-FLOAT PYTHON VERIFIER (verify.py --controls) ---
+[PRIMARY VERIFY PASS] Zero-float exact verification succeeded in 0.63s!
+  pillar1_poly_identities: 26
+  pillar2_one_poly_peels: 7
+  pillar2_d8_p5_duals: 25
+  pillar2_d16_p3_shifts: 3
+  pillar3_delta33_rays: 189847
+  pillar3_tier6_lengths: 32
+  pillar4_rankin_cuts: 408
+
+--- RUNNING 6 ADVERSARIAL NEGATIVE CONTROLS ---
+  [PASS] C1_tamper_vandermonde_L: rejected as expected (Pillar1 F_6: L mismatch 188/188 != 187)
+  [PASS] C2_non_coprime_H_factor: rejected as expected (One-poly D8_peel_p7_from_235: H is NOT coprime to Phi_7! gcd=[Fraction(1, 1), Fractio)
+  [PASS] C3_tamper_d16_universal_dual: rejected as expected (D=16 universal dot/W_plus mismatch)
+  [PASS] C4_delta33_ray_collision: rejected as expected (Delta^33 k=37 sz=3: ray collision at (0, 1, 12))
+  [PASS] C5_false_C64_bound: rejected as expected (Tier-6 C_64 bound FAILED! lhs_hi=1431740414667473835733494958199989202220874281662839)
+  [PASS] C6_3ap_containing_set: rejected as expected (Nullstellensatz Lagrange denominator mismatch at a=0)
+All 6/6 negative controls PASSED!
+
+--- [2] BLIND INDEPENDENT ZERO-FLOAT PYTHON VERIFIER (verify_independent.py --controls) ---
+[INDEPENDENT VERIFY PASS] Zero-shared-code zero-float verification succeeded in 0.50s!
+  indep_delta33_rays: 189847
+  indep_tier6_squaring_bounds: 32
+  indep_bruteforce_rankin_cuts: 152
+  indep_nullstellensatz_monomials: 77
+
+--- RUNNING 6 INDEPENDENT BLIND NEGATIVE CONTROLS ---
+  [PASS] B1_corrupt_D16_b6_L: rejected as expected (Indep Pillar1 (z+1)^6 D=16 failed)
+  [PASS] B2_corrupt_one_poly_H: rejected as expected (Indep Mobius H mismatch in D8_peel_p13_from_235711)
+  [PASS] B3_corrupt_D8_p5_dual: rejected as expected (Indep D8 dual ratio failed: -93/3920 < 1/26)
+  [PASS] B4_false_C33_bound: rejected as expected (Indep squaring Tier-6 C_33 FAILED!)
+  [PASS] B5_false_SAC_I28_upper: rejected as expected (Indep Mercator I(2, 8) enclosure failed!)
+  [PASS] B6_nullstellensatz_3ap_fail: rejected as expected (Set A=[0, 1, 3, 5] contains a nontrivial 3-AP (1, 3, 5)!)
+All 6/6 independent blind controls PASSED!
+
+--- [3] LEAN 4.35.0 STRICT AXIOM AUDIT (lake env lean -DwarningAsError=true VerifyAxioms.lean) ---
+'Solution.t1_repeated_root_and_vandermonde_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.t2_one_poly_peeling_and_d8_d16_duals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.t3_first_complete_tier6_world_records' does not depend on any axioms
+'Solution.t4_rankin_code_spectral_width_and_k4_nogo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.t5_quadratic_kAP_telescope_and_detour_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solution.t6_sac_scale_window_and_nullstellensatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VandermondeATG.Palomar.target_repeated_root_and_vandermonde_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.Palomar.target_one_poly_peeling_and_d8_d16_duals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.Palomar.target_first_complete_tier6_world_records' does not depend on any axioms
+'VandermondeATG.Palomar.target_rankin_code_spectral_width_and_k4_nogo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.Palomar.target_quadratic_kAP_telescope_and_detour_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.Palomar.target_sac_scale_window_and_nullstellensatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.VandermondeCyclotomic.optimal_third_mult_fits_4D' depends on axioms: [propext, Quot.sound]
+'VandermondeATG.VandermondeCyclotomic.repeated_root_z1_norms_exact' does not depend on any axioms
+'VandermondeATG.VandermondeCyclotomic.vandermonde_Fm_exact_and_hadamard' does not depend on any axioms
+'VandermondeATG.MultiplierPeeling.dual_strict_contradiction_principle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.MultiplierPeeling.all_7_one_poly_peels_and_coprimality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.MultiplierPeeling.d8_p5_all_25_sliced_duals_k49' depends on axioms: [propext]
+'VandermondeATG.MultiplierPeeling.d16_p3_universal_dual_6561_k50' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.Tier6Bounds.tier6_gamma32_thin_set_bounds' does not depend on any axioms
+'VandermondeATG.Tier6Bounds.all_tier6_bounds_k33_64_certified' does not depend on any axioms
+'VandermondeATG.Tier6Bounds.strict_dominance_over_obryant_tier6' does not depend on any axioms
+'VandermondeATG.ATGSpectralBarriers.universal_pairwise_order_statistic_identity' depends on axioms: [propext,
+ Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.rankin_code_reed_solomon_duality' depends on axioms: [propext, Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.k4_matching_euclidean_nogo_wall' depends on axioms: [propext, Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.convex_quadrilateral_spectral_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.convex_pentagon_spectral_law' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.universal_quadratic_kAP_telescope' depends on axioms: [propext, Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.quadStepDeviationSum_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.two_phase_detour_exact' does not depend on any axioms
+'VandermondeATG.ATGSpectralBarriers.noisy_capset_rigidity_nonvanishing' depends on axioms: [propext, Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.sac_scale_window_I28_enclosed' does not depend on any axioms
+'VandermondeATG.ATGSpectralBarriers.two_leaf_T_over_3_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.ATGSpectralBarriers.weak_nullstellensatz_obstruction' depends on axioms: [propext]
+'VandermondeATG.ATGSpectralBarriers.stanley4_nullstellensatz_3ap_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'VandermondeATG.NonVacuity.nonvac_pythagorean_rectangle_k4' does not depend on any axioms
+'VandermondeATG.AdversarialTests.refutes_over_tight_c64_target' does not depend on any axioms
+'VandermondeATG.AdversarialTests.refutes_over_tight_c33_target' does not depend on any axioms
+'VandermondeATG.AdversarialTests.refutes_3ap_containing_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- [4] SIX-KERNEL INDEPENDENT VERIFICATION SUMMARY (lean/MULTI_KERNEL_AUDIT.json) ---
+1_lean_lake_build: {"ok": true, "rc": 0, "sec": 0.85}
+2_verify_axioms_strict: ok=True, rc=0, sec=0.73
+3_leanchecker_fresh: {"ok": true, "rc": 0, "sec": 47.79}
+4_leanchecker_paranoid: {"ok": true, "rc": 0, "sec": 54.2}
+note_lean4lean: {"ok": true, "skipped": true, "reason": "upstream lean4lean binary lacks Lean 4.35 module header support"}
+5_con_leche: {"ok": true, "rc": 0, "sec": 4.21}
+6_con_ron: {"ok": true, "rc": 0, "sec": 2.25}
+7_nanoda_bin_rust: {"ok": true, "rc": 0, "sec": 3.4, "stdout": "Checked 2382 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"}
+8_live_tamper_rejected: {"ok": true, "rc": 1, "sec": 0.87}
+
+--- [5] CLEAN-ROOM ARXIV TARBALL TECTONIC VERIFICATION ---
+dist/Donahue_2026_Vandermonde_Cyclotomic_ATG_Barriers.pdf: 941510 bytes (10 pages, 0 warnings/bad boxes)
+dist/arxiv_submission.tar.gz: 693402 bytes (4 members: main.tex + 3 PNGs; clean-room tectonic rc=0, 0 warnings)
+==============================================================================

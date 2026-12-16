@@ -1,0 +1,18 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "VandermondeATG.Palomar.target_repeated_root_and_vandermonde_tower",
+    "VandermondeATG.Palomar.target_one_poly_peeling_and_d8_d16_duals",
+    "VandermondeATG.Palomar.target_first_complete_tier6_world_records",
+    "VandermondeATG.Palomar.target_rankin_code_spectral_width_and_k4_nogo",
+    "VandermondeATG.Palomar.target_quadratic_kAP_telescope_and_detour_rigidity",
+    "VandermondeATG.Palomar.target_sac_scale_window_and_nullstellensatz"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

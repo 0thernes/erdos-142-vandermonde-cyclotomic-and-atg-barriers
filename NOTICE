@@ -1,0 +1,12 @@
+Repeated-Root Vandermonde-Cyclotomic Towers, First Tier-6 Lower Bounds (33 <= k <= 64),
+and Euclidean Spectral-Width Barriers for Erdos Problem #142
+
+Copyright 2026 Alexander Stephen Donahue
+Independent Researcher, Spokane, Washington, USA
+ORCID: 0009-0006-8168-9648
+Email: 0_0@0thernes.art
+
+This product includes Lean 4 formalizations, exact verification scripts, witness JSON
+artifacts, and an AMS-LaTeX preprint developed by Alexander Stephen Donahue with AI
+assistance and verified via independent Lean 4.35.0 proof checkers and dual zero-float
+Python verifiers.
