@@ -1,3 +1,17 @@
+20 December 2026 working revision, based on e56ee3cfc190b6de0285f91f9fd31d302dd84fb4
+The manifest identifies the files. Reproduction instructions are in REPLICATION.md.
+
+Lean 4.35.0 built 19 jobs. The audit read 42 distinct selected reports.
+floor_third_remainder depends on propext and Quot.sound.
+cubic_block_identity depends on propext, Classical.choice and Quot.sound.
+floor_and_adjacent_norms reports no axioms.
+The two Python verifiers rejected six controls each. The four binomial expansions
+agree with the table. Tectonic compiled main.tex and the three archived figures.
+The external checkers below were not replayed on this revision.
+The analytic arguments are written proofs, outside the scope of the Lean checks.
+
+Historical output follows unchanged.
+
 ==============================================================================
 VERIFICATION RECEIPT -- erdos-142-vandermonde-cyclotomic-and-atg-barriers v1.0.1
 Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648)

@@ -65,14 +65,13 @@ theorem repeated_root_K_fits_tier_endpoint (D b : Nat) (hb : b + 1 ≤ D) :
   unfold repeatedRootK
   omega
 
-/-- Universal theorem: optimal multiplicity b = D / 3 always fits inside 4D for D >= 2. -/
+/-- The floor choice fits inside 4D for D >= 2. This makes no optimality claim. -/
 theorem optimal_third_mult_fits_4D (D : Nat) (hD : 2 ≤ D) :
     repeatedRootK D (D / 3) ≤ 4 * D := by
   unfold repeatedRootK
   omega
 
-/-- Universal theorem: exact cross-frequency bound K(D, M) <= (2D+1) + U*D + (2U+1)*degM.
-    And the asymptotic exponent sum 1/25 + 9/25 = 2/5 strictly beats O'Bryant's 1/2. -/
+/-- Arithmetic of the exponent comparison only. The analytic transfer is in the paper. -/
 theorem vandermonde_asymptotic_exponent_beats_obryant :
     (1 : Nat) + 9 = 10 ∧ 10 * 2 < 25 * 1 ∧ (2 : Nat) * 2 < 5 * 1 := by
   omega
@@ -97,6 +96,34 @@ def allZ1CasesOk : Bool :=
   checkZ1Case 16 6  6946 55
 
 theorem repeated_root_z1_norms_exact : allZ1CasesOk = true := by decide
+
+/-- For b = floor(D/3), the factor left over after b cubic blocks has
+    exponent r in {1, 2, 3}. The last inequality bounds its squared cost. -/
+theorem floor_third_remainder (D : Nat) :
+    let b := D / 3
+    let r := D % 3 + 1
+    D + 1 = 3 * b + r ∧ 1 ≤ r ∧ r ≤ 3 ∧ 4^r ≤ 4 * 3^r := by
+  dsimp
+  refine ⟨by omega, by omega, by omega, ?_⟩
+  have cases : D % 3 = 0 ∨ D % 3 = 1 ∨ D % 3 = 2 := by omega
+  rcases cases with h | h | h <;> rw [h] <;> decide
+
+/-- Integer form of the polynomial identity used in the unit-circle estimate. -/
+theorem cubic_block_identity (x y : Int) :
+    27 * (x+y)^4 - 256 * x^3 * y =
+      (x-3*y)^2 * (27*x^2 + 14*x*y + 3*y^2) := by
+  grind
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2000000 in
+/-- Both the floor and adjacent multiplicities. Each check tests the positive
+    and negative coefficient masses and the exact threshold. -/
+theorem floor_and_adjacent_norms :
+    checkZ1Case 16 (16/3)     7006     54 = true ∧
+    checkZ1Case 16 (16/3 + 1) 6946     55 = true ∧
+    checkZ1Case 32 (32/3)     46439762 107 = true ∧
+    checkZ1Case 32 (32/3 + 1) 43823002 108 = true := by
+  decide
 
 /-- Exact verification of Vandermonde-Hadamard F_m(z) (m = 3..7):
     balance posSum = negSum = L, exact degree, and Parseval-Hadamard 4*L^2 <= (deg+1)*m^m. -/

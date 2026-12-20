@@ -30,7 +30,7 @@ def T2_Prop : Prop :=
   all25D8p5DualsOk = true ∧
   checkD16Universal = true
 
-/-- T3: First Complete Sharpened Tier-6 World-Record Table (k = 33..64) & Strict O'Bryant Dominance. -/
+/-- T3: Tier-6 arithmetic comparisons (k = 33..64) against the stated baseline. -/
 def T3_Prop : Prop :=
   allTier6GammaChecksOk = true ∧
   allTier6ProfilesOk = true ∧

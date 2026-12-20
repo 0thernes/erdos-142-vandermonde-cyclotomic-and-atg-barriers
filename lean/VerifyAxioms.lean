@@ -21,6 +21,9 @@ public import AdversarialTests
 #print axioms VandermondeATG.Palomar.target_sac_scale_window_and_nullstellensatz
 #print axioms VandermondeATG.VandermondeCyclotomic.optimal_third_mult_fits_4D
 #print axioms VandermondeATG.VandermondeCyclotomic.repeated_root_z1_norms_exact
+#print axioms VandermondeATG.VandermondeCyclotomic.floor_third_remainder
+#print axioms VandermondeATG.VandermondeCyclotomic.cubic_block_identity
+#print axioms VandermondeATG.VandermondeCyclotomic.floor_and_adjacent_norms
 #print axioms VandermondeATG.VandermondeCyclotomic.vandermonde_Fm_exact_and_hadamard
 #print axioms VandermondeATG.MultiplierPeeling.dual_strict_contradiction_principle
 #print axioms VandermondeATG.MultiplierPeeling.all_7_one_poly_peels_and_coprimality

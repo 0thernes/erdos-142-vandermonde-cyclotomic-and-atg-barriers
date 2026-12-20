@@ -2,6 +2,13 @@
 
 All notable changes to `erdos-142-vandermonde-cyclotomic-and-atg-barriers` are documented in this file.
 
+## Working revision after 1.0.2 · 20 December 2026
+
+- Separate the floor multiplicity from its neighbor and prove all four coefficient and threshold checks in Lean. Add independent binomial checks.
+- Give an explicit bound on the leftover factors, handle small auxiliary parameters in the asymptotic argument and include the missing Parseval factor in Figure 1.
+- State the actual scope of T1 through T6, flag historical external checks and clarify the two numerical rejection tests.
+- Rebuild the source archive and PDF, validate the complete manifest and reject missing or unexpected dependency reports.
+
 ## [1.0.2] - 2026-12-16
 ### Added & Hardened (Build Standard v1.2.0 Compliance)
 - Added full Build Standard v1.2.0 manifest and documentation stack (`repo.yaml`, `repo-standard.schema.json`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/build-standard.mdc`, `llms.txt`, `llms-full.txt`, `justfile`, `.editorconfig`, `docs/architecture.md`, `docs/configuration.md`, `docs/operations.md`, `docs/threat-model.md`, `docs/faq.md`, `docs/glossary.md`, `docs/run-log.md`, `docs/adr/0001..0002`, `docs/reviews/`, `docs/media/social-preview.svg`, `.github/ISSUE_TEMPLATE/`, `.github/labels.tsv`).

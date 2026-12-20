@@ -9,7 +9,8 @@ verify:
     python3 verify_independent.py --controls
 
 lean:
-    cd lean && lake build && lake env lean -DwarningAsError=true VerifyAxioms.lean
+    cd lean && lake build
+    python3 audit_lean.py
 
 test:
     python3 -m pytest -v tests/
@@ -24,5 +25,6 @@ lint:
 reproduce:
     python3 verify.py --controls
     python3 verify_independent.py --controls
-    cd lean && lake build && lake env lean -DwarningAsError=true VerifyAxioms.lean
+    cd lean && lake build
+    python3 audit_lean.py
     sha256sum -c CHECKSUMS.sha256

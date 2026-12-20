@@ -32,7 +32,7 @@
 
 \title[Vandermonde--Cyclotomic Towers, Tier-6 Bounds, and ATG Barriers for Erd\H{o}s \#142]{%
 Repeated-Root Vandermonde--Cyclotomic Towers,\texorpdfstring{\\}{ }
-First Tier-6 Lower Bounds (\texorpdfstring{$33 \le \lowercase{k} \le 64$}{33 <= k <= 64}), and\texorpdfstring{\\}{ }
+Tier-6 Lower Bounds (\texorpdfstring{$33 \le \lowercase{k} \le 64$}{33 <= k <= 64}), and\texorpdfstring{\\}{ }
 Euclidean Spectral-Width Barriers for Erd\H{o}s Problem \#142}
 
 \author{Alexander Stephen Donahue}
@@ -40,7 +40,7 @@ Euclidean Spectral-Width Barriers for Erd\H{o}s Problem \#142}
 \email{0\_0@0thernes.art}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 16, 2026}
+\date{December 16, 2026. Revised December 20, 2026}
 
 \subjclass[2020]{Primary 11B25, 11B30; Secondary 11C08, 15A69, 68V15}
 \keywords{Erd\H{o}s Problem \#142, arithmetic progressions, Rankin construction, repeated-root cyclotomic polynomials, Vandermonde determinant, arithmetic tensor geometry, Lean 4 formal verification}
@@ -50,7 +50,7 @@ Euclidean Spectral-Width Barriers for Erd\H{o}s Problem \#142}
 \begin{abstract}
 Let $r_k(N)$ denote the maximum size of a subset of $\{0,1,\dots,N-1\}$ avoiding nonconstant $k$-term arithmetic progressions, and write $r_k(N) \ge N \cdot 2^{-(C_k + o(1))(\lgb N)^{1/n}}$ ($n = \lceil \lgb k \rceil$, $\lgb = \log_2$). We establish two complementary families of results bridging the lower-bound construction frontier and the upper-bound tensor-geometry obstruction frontier of Erd\H{o}s Problem \#142.
 
-On the lower-bound side, we extend periodic-lift sum-of-squares binning from simple roots of unity to \emph{arbitrary repeated-root cyclotomic operators} $M(z) = \prod_{q \ge 2}\Phi_q(z)^{b_q}$, proving constant-frequency positivity $C(v) = \sum_j P_j(v)^2 + \sum_{j,\xi}|Q_{j,\xi}(v)|^2 \ge P_j(v)^2$, fixed integrality $M_* \mid M(1)^{D+1}$, and exact order $K(D,M)$. This yields: (i) an exponential breakthrough via pure $(z+1)^{\lfloor D/3 \rfloor}(z-1)^{D+1}$ ($K = 3D+\lfloor D/3\rfloor+1 \le 4D$, $\rho_D \ge c\,D^{-1/2}\cdot 3^{-D/2}$, slashing $\lgb(1/\rho_D)/D \to \frac{\lgb 3}{2} \approx 0.7925$ with $9.44\times$ O'Bryant at $D=16$ and $98.01\times$ at $D=32$); (ii) an elementary constructive Vandermonde--Hadamard tower using $F_m(z) = \prod_{q=1}^{m-1}(1-z^q)^{m-q}$ and Gauss's three-triangular theorem giving $C_k = O(k^{2/5}\log^2 k)$ vs.\ O'Bryant's $k^{1/2}\log k$; and (iii) non-unimodular one-polynomial multiplier peeling and higher-power slicing certifying $\rho_8 = 1/34$ ($k\ge 46$), $\rho_8 = 1/26$ ($k\ge 49$, $9.85\times$), and the exact period-$3$ ceiling $\rho_{16} = 1/6561$ ($k\ge 50$, $9.99\times$), producing the first complete sharpened Tier-6 world-record table ($33 \le k \le 64$, cutting O'Bryant's $33.941125$ from $C_{33} < 21.090997$ down to $C_{64} < 16.139458$, $-52.45\%$).
+The lower-bound construction uses repeated-root cyclotomic operators in the sum-of-squares step. With $b=\lfloor D/3\rfloor$ the polynomial $(z+1)^b(z-1)^{D+1}$ yields density at least $c D^{-1/2}3^{-D/2}$ for an absolute $c>0$. We distinguish this uniform choice from larger finite multiplicities at $D=16,32$. A Vandermonde--Hadamard construction with Gauss's three-triangular theorem gives $C_k=O(k^{2/5}\log^2 k)$. Separately, one-polynomial multiplier peeling and higher-power slicing give a table for $33\le k\le64$, with $C_{33}<21.090997$ and $C_{64}<16.139458$ compared with O'Bryant's coefficient $6\cdot2^{5/2}$.
 
 On the upper-bound obstruction side, we analyze recent \emph{Arithmetic Tensor Geometry} (ATG) frameworks on Rankin codes $C_{k,D,M}$, proving an exact order-statistic Gaussian spectral-width law $H(T_{C_{k,D,M}}; x) = \bigl(\sum_{m=1}^{\min(D+1,k-D-1)}\Delta_{(m)}(x)\bigr)\lgb M$, a universal pairwise-distance identity $\sum_{i<j}\|x_i-x_j\|_2 = \sum_{m=1}^{\lfloor k/2\rfloor}(k+1-2m)\Delta_{(m)}(x)$, exact planar quadrilateral ($e+f$) and pentagon ($\frac{1}{2}D_{\mathrm{pent}}$) laws, and a sharp $k \ge 4$ Euclidean no-go wall, alongside a universal quadratic $k$-AP degeneration telescope, detour saving ($9/16$), adelic scale-window enclosure $I(2,8) = \ln 4 - \frac{3}{4} \in (0.63629, 0.63630)$, two-leaf $T/3$ conservation, and a constructive Weak Nullstellensatz certificate for $3$-AP-free sets. All core algebraic theorems, polynomial peels/duals, all $32$ Tier-6 bounds, and all ATG identities are formally verified in zero-Mathlib Lean~4.35.0 across six independent checkers (plus live \texttt{sorry}-tamper rejection) and two zero-shared-code zero-float Python \texttt{Fraction} verifiers ($12/12$ negative controls rejected). This is an unrefereed preprint (not peer reviewed); Erd\H{o}s Problem \#142 remains open.
 \end{abstract}
@@ -60,42 +60,54 @@ On the upper-bound obstruction side, we analyze recent \emph{Arithmetic Tensor G
 \section{Introduction and Main Results}
 \label{sec:intro}
 
-Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a subset of $\{0,1,\dots,N-1\}$ containing no nontrivial $k$-term arithmetic progression, and specifically whether $r_k(N) = o(N/\log N)$ for every fixed $k \ge 3$~\cite{erdos}. On the upper-bound side, breakthrough progress has arrived for $k=3$ via Kelley--Meka~\cite{km2023} and Bloom--Sisask, and for $k \ge 5$ via Leng--Sah--Sawhney~\cite{lss2024}, while recent \emph{Arithmetic Tensor Geometry} (ATG) monographs~\cite{openaiAT,perelmanAT,openaiSAC} introduce Gaussian spectral widths, two-phase circuit degenerations, and simultaneous adelic scale windows for diagonal-tensor rank problems. On the lower-bound side, Rankin's 1961 digit-lifting iteration~\cite{rankin} still sets the best known power $(\lgb N)^{1/n}$ ($n = \lceil \lgb k \rceil$) for every $k \ge 5$:
+Erd\H{o}s Problem \#142 asks for an asymptotic formula for $r_k(N)$, the maximum size of a subset of $\{0,1,\dots,N-1\}$ containing no nontrivial $k$-term arithmetic progression for fixed $k\ge 3$~\cite{erdos}. On the upper-bound side, quantitative progress has arrived for $k=3$ via Kelley--Meka~\cite{km2023} and Bloom--Sisask, and for $k \ge 5$ via Leng--Sah--Sawhney~\cite{lss2024}, while recent \emph{Arithmetic Tensor Geometry} (ATG) monographs~\cite{openaiAT,perelmanAT,openaiSAC} introduce Gaussian spectral widths, two-phase circuit degenerations, and simultaneous adelic scale windows for diagonal-tensor rank problems. On the lower-bound side, Rankin's 1961 digit-lifting iteration~\cite{rankin} uses the power $(\lgb N)^{1/n}$ ($n = \lceil \lgb k \rceil$) for every $k \ge 5$:
 \begin{equation}\label{eq:rankin-target}
   r_k(N) \;\ge\; N \cdot 2^{-(C_k + o(1))(\lgb N)^{1/n}},
   \qquad n = \lceil \lgb k \rceil, \quad \lgb = \log_2.
 \end{equation}
-O'Bryant~\cite{obryant2011} established the clean uniform coefficient $C_k^{\mathrm{OB}} = n\,2^{(n-1)/2} = \Theta(k^{1/2}\log k)$, giving $C_k^{\mathrm{OB}} = 6\cdot 2^{5/2} \approx 33.941125$ throughout Tier~6 ($33 \le k \le 64$, $n=6$). Subsequent periodic-lift constructions~\cite{candido2024,zach2026,donahue2026higherk} and the squarefree Cyclotomic $L^1$ Spectral Cascade~\cite{donahue2026cascade} pushed explicit records through Tier~5 ($k \le 32$), achieving $\rho_D \sim \sqrt{\pi D/8}\cdot 2^{-D}$ at every even degree $D$, which still satisfies $\lgb(1/\rho_D)/D \to 1$ as $D \to \infty$. Separately, an unformalized manuscript of Lewis~\cite{zachPolylog} gives a non-explicit asymptotic proof of $C_k \le C (\log k)^A$ using pigeonhole ternary polynomials, Voutier's Mahler-measure theorem, and random colorings with unspecified constants $C, A$.
+O'Bryant~\cite{obryant2011} established the clean uniform coefficient $C_k^{\mathrm{OB}} = n\,2^{(n-1)/2} = \Theta(k^{1/2}\log k)$, giving $C_k^{\mathrm{OB}} = 6\cdot 2^{5/2} \approx 33.941125$ throughout Tier~6 ($33 \le k \le 64$, $n=6$). Subsequent periodic-lift constructions~\cite{candido2024,zach2026,donahue2026higherk} and the squarefree Cyclotomic $L^1$ Spectral Cascade~\cite{donahue2026cascade} gave explicit bounds through Tier~5 ($k \le 32$), achieving $\rho_D \sim \sqrt{\pi D/8}\cdot 2^{-D}$ at every even degree $D$, which still satisfies $\lgb(1/\rho_D)/D \to 1$ as $D \to \infty$. Separately, an unformalized manuscript of Lewis~\cite{zachPolylog} reports a non-explicit asymptotic proof of $C_k \le C (\log k)^A$ using pigeonhole ternary polynomials, Voutier's Mahler-measure theorem, and random colorings with unspecified constants $C, A$.
 
-This paper advances both sides of Erd\H{o}s Problem \#142 simultaneously through six machine-checked pillars.
+Sections below give the mathematical arguments. Section~\ref{sec:verification} distinguishes Lean proofs, finite computations and analytic steps.
 
-\subsection{Lower-Bound Breakthroughs: Repeated Roots, Vandermonde Towers, and Tier 6}
+\subsection{Lower bounds from Repeated Roots, Vandermonde Towers, and Tier 6}
 
 \begin{theorem}[Repeated-Root Sum-of-Squares Lifting and Fixed Integrality]
 \label{thm:repeated-root}
-Let $D \ge 1$ and let $M(z) = \prod_{q \ge 2} \Phi_q(z)^{b_q} \in \Z[z]$ be a monic cyclotomic polynomial ($M(1) \ne 0$) with root set $\mathcal{U} \subset S^1 \setminus \{1\}$ (root $\xi$ of order $q$ having multiplicity $b_\xi = b_q$). Put $P(z) = (z-1)^{D+1} M(z)$, $L(D, M) = \frac{1}{2}\|P\|_1$, $D' = \max\bigl(D, \max_{\xi \in \mathcal{U}}(b_\xi - 1)\bigr)$, and
+Let $D \ge 1$ and let $M(z) = \prod_{q \ge 2} \Phi_q(z)^{b_q} \in \Z[z]$ be a monic product of cyclotomic polynomials ($M(1) \ne 0$) with root set $\mathcal{U} \subset S^1 \setminus \{1\}$ (root $\xi$ of order $q$ having multiplicity $b_\xi = b_q$). Put $P(z) = (z-1)^{D+1} M(z)$, $L(D, M) = \frac{1}{2}\|P\|_1$, $D' = \max\bigl(D, \max_{\xi \in \mathcal{U}}(b_\xi - 1)\bigr)$, and
 \begin{equation}\label{eq:exact-K}
   K(D, M) \;=\; (2D' + 1) \;+\; \sum_{\eta \in (\mathcal{U} \cup \mathcal{U}_{\mathrm{cross}})\setminus\{1\}} m_\eta,
 \end{equation}
-where $\mathcal{U}_{\mathrm{cross}} = \{\xi_1 \xi_2 : \xi_1, \xi_2 \in \mathcal{U}\}$ and
+where empty maxima are zero, $b_\eta=0$ off $\mathcal U$, $\mathcal{U}_{\mathrm{cross}} = \{\xi_1 \xi_2 : \xi_1, \xi_2 \in \mathcal{U}\}$ and
 \[
   m_\eta \;=\; \max\Bigl((D+b_\eta)\mathbf{1}_{\eta \in \mathcal{U}},\; \max_{\xi_1\xi_2=\eta}(b_{\xi_1}+b_{\xi_2}-1)\Bigr).
 \]
-Then there exists a fixed integer $M_* \mid M(1)^{D+1}$ such that for every progression length $k \ge K(D, M)$, the density $\rho_D = 1/L(D, M)$ is admissible at $(k, D)$ in the sense of Rankin's digit transfer. In particular, for $M(z) = (z+1)^b$ ($1 \le b \le D+1$), $\mathcal{U}_{\mathrm{cross}} = \emptyset$ and $K(D, \{2^b\}) = 3D + b + 1$.
+Then there exists a fixed integer $M_* \mid M(1)^{D+1}$ such that for every progression length $k \ge K(D, M)$, the density $\rho_D = 1/L(D, M)$ is admissible at $(k, D)$ in the sense of Rankin's digit transfer. In particular, for $M(z) = (z+1)^b$ ($1 \le b \le D+1$), $\mathcal{U}_{\mathrm{cross}} = \{1\}$ and $K(D, \{2^b\}) = 3D + b + 1$.
 \end{theorem}
 
 \begin{theorem}[Pure $(z+1)^{\lfloor D/3 \rfloor}$ Exponential Barrier and Constructive Vandermonde--Hadamard Tower]
 \label{thm:vandermonde}
 Let $D \ge 2$ and let $F_m(z) = \prod_{q=1}^{m-1}(1 - z^q)^{m-q}$ ($m \ge 3$) denote the order-$m$ Vandermonde--Hadamard cyclotomic polynomial.
 \begin{enumerate}
-\item \textbf{Pure $(z+1)^b$ exponential barrier:} Taking $b = \lfloor D/3 \rfloor$ satisfies $K(D, \{2^b\}) = 3D + \lfloor D/3 \rfloor + 1 \le 4D$ for all $D \ge 2$ and yields
+\item \textbf{Pure $(z+1)^b$ exponential barrier:} Taking $b = \lfloor D/3 \rfloor$ satisfies $K(D, (z+1)^b) \le 3D + \lfloor D/3 \rfloor + 1 \le 4D$ for all $D \ge 2$ (at $D=2$, $b=0$ gives $K=2D+1$). This choice yields
 \[
   L\bigl(D, \{2^{\lfloor D/3 \rfloor}\}\bigr) \;\le\; \sqrt{D + 2 + \lfloor D/3 \rfloor}\cdot 3^{(D+1)/2},
   \qquad \limsup_{D\to\infty} \frac{\lgb L(D, \{2^{\lfloor D/3 \rfloor}\})}{D} \;\le\; \frac{\lgb 3}{2} \;\approx\; 0.792481,
 \]
-with exact gains $9.435\times$ O'Bryant at $(D,b)=(16,6)$ ($L = 6{,}946$, $K = 55$) and $98.007\times$ O'Bryant at $(D,b)=(32,11)$ ($L = 43{,}823{,}002$, $K = 108$).
+Here the last display concerns the floor choice alone. The finite comparison below also tests its neighbor $b+1$. The last column is the density gain $2^D/L$ rounded to three decimals.
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+$D$ & Multiplicity & $L$ & $K$ & Gain\\
+\hline
+16 & 5 & 7006 & 54 & 9.354\\
+16 & 6 & 6946 & 55 & 9.435\\
+32 & 10 & 46439762 & 107 & 92.485\\
+32 & 11 & 43823002 & 108 & 98.007\\
+\hline
+\end{tabular}
+\end{center}
 \item \textbf{Hadamard determinant identity:} For every $m \ge 3$ and every $|z|=1$, $|F_m(z)| = |\det V(1, z, \dots, z^{m-1})| \le m^{m/2}$, while $\operatorname{ord}_{z=1} F_m(z) = \binom{m}{2}$ and $\deg F_m = \binom{m+1}{3}$. Consequently $4 L(F_m)^2 \le (\deg F_m + 1)\,m^m$, giving effective bases $L(F_m)^{1/\binom{m}{2}} \to 1$ as $m \to \infty$ (specifically $1.442, 1.513, 1.490, 1.418, 1.396, 1.345, 1.320$ for $m = 3,\dots,9$).
-\item \textbf{Explicit constructive asymptotic bound:} Combining $(F_m)^t$ with Gauss's three-triangular representation of $(D+1) \bmod \binom{m}{2}$ and the universal cross-frequency bound $K(D, M) \le (2D+1) + |\mathcal{U}|D + (2|\mathcal{U}|+1)\deg M \le m^3 D$ yields an elementary, explicit constructive lower bound
+\item \textbf{Explicit constructive asymptotic bound:} Combining $(F_m)^t$ with Gauss's three-triangular representation of $(D+1) \bmod \binom{m}{2}$ and the cross-frequency bound for $b_\xi\le D+1$ $K(D, M) \le (2D+1) + |\mathcal{U}|D + (2|\mathcal{U}|+1)\deg M \le m^3 D$ yields an elementary, explicit constructive lower bound
 \begin{equation}\label{eq:two-fifths}
   C_k \;=\; O\!\left(k^{2/5}(\log k)^2\right) \qquad (k \to \infty),
 \end{equation}
@@ -106,11 +118,11 @@ strictly improving O'Bryant's exponent $1/2$ to $2/5$ without Voutier's theorem 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_repeated_root_vandermonde.png}
-  \caption{(A)~Convergence of the repeated-root exponential base $L(D, \{2^b\})^{1/D}$ toward the exact theoretical optimum $\sqrt{3} \approx 1.73205$ at $b/D = 1/3$ across $D \in \{8, 16, 32\}$, far below O'Bryant's $2.000$ baseline. (B)~Exact effective base $L(F_m)^{1/\binom{m}{2}}$ and Hadamard upper bound $m^{1/(m-1)}$ of the Vandermonde--Hadamard polynomials $F_m(z)$ ($m = 3..9$), driving the constructive asymptotic bound $C_k = O(k^{2/5}\log^2 k)$.}
+  \caption{(A)~Finite values of $L^{1/D}$ compared with the asymptotic reference $\sqrt{3}$. (B)~The base per zero of $F_m$ and the bound $\bigl(\sqrt{\deg F_m+1}\,m^{m/2}/2\bigr)^{1/\binom{m}{2}}$ for $3\le m\le9$.}
   \label{fig:vandermonde}
 \end{figure}
 
-\begin{theorem}[One-Polynomial Peeling and Tier-6 Records]
+\begin{theorem}[One-Polynomial Peeling and Tier-6 Comparisons]
 \label{thm:tier6}
 Suppose $x_0,\dots,x_{k-1} \in [0, \rho)$ has circle degree at most $D$ and satisfies $M_{\mathrm{prev}}(E)\Phi_q(E)\df^{D+1} x = 0$, where $M_{\mathrm{prev}}(z)(z-1)^{D+1}$ is coprime to $\Phi_q(z)$ over $\Q[z]$. If a polynomial $H(z) \in \Z[z]$ coprime to $\Phi_q(z)$ satisfies
 \[
@@ -132,7 +144,7 @@ then the $\Phi_q$-component of $x$ vanishes identically (requiring neither unimo
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_tier6_world_records.png}
-  \caption{(A)~First complete sharpened Tier-6 ($33 \le k \le 64$, $n=6$) world-record waterfall below O'Bryant's uniform $33.941125$ baseline, cutting up to $-52.45\%$ at $C_{64} < 16.139458$. (B)~Multiplicative stage density gains $2^D \cdot \rho_D$ at $D=8$ and $D=16$ across simple $(z+1)$, repeated $(z+1)^b$, one-polynomial peeling, and higher-power sliced dual certification.}
+  \caption{(A)~Explicit Tier-6 ($33 \le k \le 64$, $n=6$) coefficients below O'Bryant's uniform $33.941125$ baseline, cutting up to $-52.45\%$ at $C_{64} < 16.139458$. (B)~Multiplicative stage density gains $2^D \cdot \rho_D$ at $D=8$ and $D=16$ across simple $(z+1)$, repeated $(z+1)^b$, one-polynomial peeling, and higher-power sliced dual certification.}
   \label{fig:tier6}
 \end{figure}
 
@@ -190,7 +202,7 @@ with equality if and only if $(a_0,\dots,a_{k-1})$ is a $k$-term arithmetic prog
 \subsection{Proof of Theorem~\ref{thm:repeated-root} (Repeated-Root Lifting)}
 Let $x_0,\dots,x_{k-1} \in [0, 1/L(D,M))$ have circle degree at most $D$, so $\df^{D+1} x \in \Z^{k-D-1}$. Because $M(z) \in \Z[z]$, every entry of $P(E)x = M(E)\df^{D+1} x$ is an integer. Since $P(1) = 0$, both the positive and negative coefficient sums of $P$ equal $L(D,M)$, giving $|(P(E)x)_i| < L(D,M)/L(D,M) = 1$ and hence $P(E) x = 0$.
 
-Since $k \ge K(D,M) > \deg P$ and $M(1) \ne 0$, the recurrence $P(E)x = 0$ yields a unique decomposition $x_i = P_0(i) + u_i$ with $\deg P_0 \le D$ and $u_i = \sum_{\xi \in \mathcal{U}} \xi^i Q_\xi(i)$, $\deg Q_\xi \le b_\xi - 1$. Reality of $x_i$ and $P_0(i)$ together with closure of $\mathcal{U}$ under complex conjugation gives $Q_{\bar{\xi}}(v) = \overline{Q_\xi(v)}$ for all $v \in \R$. For integrality, let $y_i = \df^{D+1} u_i = \df^{D+1} x_i$. Then $y \in \ker(M(E))$ and its first $\deg M \le k - D - 1$ entries lie in $\Z$; since $M(z)$ is monic in $\Z[z]$, the recurrence extends $y_i \in \Z$ to all $i \in \Z$. Because $\gcd_{\Q[z]}((z-1)^{D+1}, M(z)) = 1$, the resultant $\operatorname{Res}((z-1)^{D+1}, M(z)) = \pm M(1)^{D+1} \ne 0$ yields polynomials $A, B \in \Z[z]$ and a positive integer $M_* \mid M(1)^{D+1}$ such that $A(z)(z-1)^{D+1} + B(z)M(z) = M_*$. Applying this identity at $z = E$ to $u \in \ker(M(E))$ gives $M_* u_i = (A(E) y)_i \in \Z$ for every $i \in \Z$.
+Since $k \ge K(D,M) > \deg P$ and $M(1) \ne 0$, the recurrence $P(E)x = 0$ yields a unique decomposition $x_i = P_0(i) + u_i$ with $\deg P_0 \le D$ and $u_i = \sum_{\xi \in \mathcal{U}} \xi^i Q_\xi(i)$, $\deg Q_\xi \le b_\xi - 1$. Reality of $x_i$ and $P_0(i)$ together with closure of $\mathcal{U}$ under complex conjugation gives $Q_{\bar{\xi}}(v) = \overline{Q_\xi(v)}$ for all $v \in \R$. For integrality, let $y_i = \df^{D+1} u_i = \df^{D+1} x_i$. Then $y \in \ker(M(E))$ and its first $\deg M \le k - D - 1$ entries lie in $\Z$; since $M(z)$ is monic with constant term one in $\Z[z]$, the recurrence extends $y_i \in \Z$ to all $i \in \Z$. Because $\gcd_{\Q[z]}((z-1)^{D+1}, M(z)) = 1$, the resultant $\operatorname{Res}((z-1)^{D+1}, M(z)) = \pm M(1)^{D+1} \ne 0$ yields polynomials $A, B \in \Z[z]$ and a positive integer $M_* \mid M(1)^{D+1}$ such that $A(z)(z-1)^{D+1} + B(z)M(z) = M_*$. Applying this identity at $z = E$ to $u \in \ker(M(E))$ gives $M_* u_i = (A(E) y)_i \in \Z$ for every $i \in \Z$.
 
 Finally, for a $d \times k$ array $x_{j,i} = P_{j,0}(i) + \sum_{\xi \in \mathcal{U}} \xi^i Q_{j,\xi}(i)$ lying in a single sum-of-squares bin of width $d^{-3D'}$ with $\|M_* x_{j,0}\|_\T \ge 1/d$, expanding $W_i = \sum_{j=1}^d x_{j,i}^2$ produces
 \[
@@ -198,10 +210,15 @@ Finally, for a $d \times k$ array $x_{j,i} = P_{j,0}(i) + \sum_{\xi \in \mathcal
   \qquad
   C(v) \;=\; \sum_{j=1}^d P_{j,0}(v)^2 + \sum_{j=1}^d \sum_{\xi \in \mathcal{U}} \bigl|Q_{j,\xi}(v)\bigr|^2,
 \]
-because $\xi_1 \xi_2 = 1$ on $S^1$ holds if and only if $\xi_2 = \bar{\xi}_1$, giving $Q_{j,\xi_1}(v) Q_{j,\bar{\xi}_1}(v) = |Q_{j,\xi_1}(v)|^2 \ge 0$. Every term in $C(v)$ is nonnegative on $\R$, $\deg C \le 2D'$, and $W_i$ satisfies a linear recurrence of exact order $K(D,M)$ with invertible $K \times K$ confluent Vandermonde matrix. Since $W_i - W_0 = O(d^{-3D'})$ and $0 \le W_i \le d$ for $0 \le i < K$, inverting the fixed $K \times K$ matrix yields $C(0) = O_K(d)$ and nonconstant coefficients $O_K(d^{-3D'})$. On $0 \le v \le R := d^{(3D'+1)/(2D')}$, we obtain $0 \le P_{j,0}(v)^2 \le C(v) \ll_K d$. Interpolating $P_{j,0}(Rs)$ at $s = 0, 1/D, \dots, 1$ bounds every nonconstant coefficient of $P_{j,0}$ by $O_{K,D}(\sqrt{d}/R) = o(1/d)$, whence $\max_{0 \le i < k}|P_{j,0}(i) - P_{j,0}(0)| = o(1/d)$. Together with $M_*(u_{j,i} - u_{j,0}) \in \Z$ and $\|M_* x_{j,0}\|_\T \ge 1/d$, we obtain $\{M_* x_{j,i}\} = \{M_* x_{j,0}\} + M_*(P_{j,0}(i) - P_{j,0}(0))$, a real degree-$\le D$ polynomial. For $M(z) = (z+1)^b$ ($b \le D+1$), $\mathcal{U} = \{-1\}$, $\mathcal{U}_{\mathrm{cross}} = \{1\}$, $D' = D$, and $m_{-1} = D+b$, giving $K(D,\{2^b\}) = (2D+1)+(D+b) = 3D+b+1$. \qed
+because $\xi_1 \xi_2 = 1$ on $S^1$ holds if and only if $\xi_2 = \bar{\xi}_1$, giving $Q_{j,\xi_1}(v) Q_{j,\bar{\xi}_1}(v) = |Q_{j,\xi_1}(v)|^2 \ge 0$. Every term in $C(v)$ is nonnegative on $\R$, $\deg C \le 2D'$, and $W_i$ satisfies a linear recurrence of order $K(D,M)$ with invertible $K \times K$ confluent Vandermonde matrix. Since $W_i - W_0 = O(d^{-3D'})$ and $0 \le W_i \le d$ for $0 \le i < K$, inverting the fixed $K \times K$ matrix yields $C(0) = O_K(d)$ and nonconstant coefficients $O_K(d^{-3D'})$. On $0 \le v \le R := d^{(3D'+1)/(2D')}$, we obtain $0 \le P_{j,0}(v)^2 \le C(v) \ll_K d$. Interpolating $P_{j,0}(Rs)$ at $s = 0, 1/D, \dots, 1$ bounds every nonconstant coefficient of $P_{j,0}$ by $O_{K,D}(\sqrt{d}/R) = o(1/d)$, whence $\max_{0 \le i < k}|P_{j,0}(i) - P_{j,0}(0)| = o(1/d)$. Together with $M_*(u_{j,i} - u_{j,0}) \in \Z$ and $\|M_* x_{j,0}\|_\T \ge 1/d$, we obtain $\{M_* x_{j,i}\} = \{M_* x_{j,0}\} + M_*(P_{j,0}(i) - P_{j,0}(0))$, a real degree-$\le D$ polynomial. For $M(z) = (z+1)^b$ ($b \le D+1$), $\mathcal{U} = \{-1\}$, $\mathcal{U}_{\mathrm{cross}} = \{1\}$, $D' = D$, and $m_{-1} = D+b$, giving $K(D,\{2^b\}) = (2D+1)+(D+b) = 3D+b+1$. \qed
 
 \subsection{Proof of Theorem~\ref{thm:vandermonde} (Exponential Barrier and Constructive Tower)}
-(1)~For $P(z) = (z+1)^b(z-1)^{D+1}$ on $|z|=1$, $|P(e^{i\theta})| = 2^{D+1+b}|\cos(\theta/2)|^b|\sin(\theta/2)|^{D+1}$. Maximizing $t^{b/2}(1-t)^{(D+1)/2}$ on $t \in [0,1]$ at $t = b/(D+1+b)$ with $b = \lfloor D/3 \rfloor$ gives $\|P\|_\infty \le 3^{(D+1)/2} \cdot O(1)$ since $2^{4/3}(1/4)^{1/6}(3/4)^{1/2} = \sqrt{3}$. By Cauchy--Schwarz and Parseval, $L = \frac{1}{2}\|P\|_1 \le \frac{1}{2}\sqrt{\deg P + 1}\,\|P\|_2 \le \sqrt{D + 2 + b}\cdot 3^{(D+1)/2}$.
+(1)~Write $b=\lfloor D/3\rfloor$, $D+1=3b+r$ with $1\le r\le3$. For $|z|=1$, set $x=|1-z|^2/4$ and $y=|1+z|^2/4$. Then $x,y\ge0$ and $x+y=1$. The identity
+\[
+  27(x+y)^4-256x^3y=(x-3y)^2(27x^2+14xy+3y^2)
+\]
+shows that $|(1-z)^3(1+z)|^2\le27$. Consequently $|P(z)|^2\le27^b4^r\le4\cdot3^{D+1}$, using $4^r\le4\cdot3^r$. By Cauchy--Schwarz on the coefficients and Parseval on the circle,
+$L=\|P\|_1/2\le\sqrt{D+2+b}\,3^{(D+1)/2}$. The four finite rows follow by expanding $(z-1)^{D+1}(z+1)^b$ and adding its positive coefficients. The negative coefficients have the opposite total since $P(1)=0$.
 
 (2)~The Vandermonde product identity
 \[
@@ -216,11 +233,15 @@ gives $|F_m(z)| = |\det V(1, z, \dots, z^{m-1})|$ on $|z|=1$. Every entry of the
 \[
   \sum_{\eta \in \mathcal{U}_{\mathrm{cross}}} \max_{\xi_1\xi_2=\eta}(b_{\xi_1}+b_{\xi_2}-1) \;\le\; \sum_{\xi_1,\xi_2 \in \mathcal{U}}(b_{\xi_1}+b_{\xi_2}) \;=\; 2|\mathcal{U}|\deg M,
 \]
-hence $K(D, M) \le (2D+1) + |\mathcal{U}|D + (2|\mathcal{U}|+1)\deg M$. Given $k = 2^n$ and stage $D = 2^j$ ($0 \le j \le n-2$), choose $m = \lfloor c \min(2^{(n-j)/3}, 2^{j/2}) \rfloor$ for a small absolute constant $c > 0$. Write $D + 1 = t\binom{m}{2} + r_0$ with $0 \le r_0 < \binom{m}{2}$; by Gauss's triangular-number theorem, $r_0 = \binom{m_1}{2} + \binom{m_2}{2} + \binom{m_3}{2}$ with $m_i < m$. Setting $P = (F_m)^t F_{m_1} F_{m_2} F_{m_3}$ yields exact zero order $\operatorname{ord}_{z=1} P = D+1$, $|\mathcal{U}| \le m^2/2$, $\deg M \le \frac{m}{3}D + \frac{1}{2}m^3$, and $K(D, M) \le m^3 D + O(m^5) \le k$ (since $m \le c\sqrt{D}$ implies $m^5 \le c^2 m^3 D$). Hadamard's bound gives $\lgb(1/\rho_{2^j}) = \lgb L(P) \ll \frac{\lgb m}{m} D + m\lgb m$. For $j \le \frac{2}{5}n$ ($m \asymp 2^{j/2}$), this is $O(n \cdot 2^{j/2})$; for $\frac{2}{5}n < j \le n-2$ ($m \asymp 2^{(n-j)/3}$), this is $O(n \cdot 2^{\frac{4}{3}j - \frac{1}{3}n})$. Summing the binary exponents over $0 \le j \le n-2$ gives
+hence $K(D,M)\le (2D+1)+|\mathcal U|D+(2|\mathcal U|+1)\deg M$.
+For $2^{n-1}<k\le2^n$ and $D=2^j$ with $0\le j\le n-2$, put $u=\min(2^{(n-j)/3},\sqrt D)$ and $m=\lfloor u/4\rfloor$. If $m<3$, use $M=1$. Then $2D+1\le k$, and $\lgb L=D\le12D/u$. This handles both ends of the stage range.
+
+For $m\ge3$, write $D+1=t\binom m2+r_0$ with $0\le r_0<\binom m2$. By Gauss's three-triangular theorem, $r_0=\sum_{i=1}^3\binom{m_i}2$ with $1\le m_i<m$. Use $P=F_m^t\prod_i F_{m_i}$ up to sign, with $F_1=1$. Each factor $F_a$ has order $\binom a2$ at one, multiplicity at most that at any other root, and degree $(a+1)\binom a2/3$. Thus $P$ has order exactly $D+1$ at one, $b_\xi\le D+1$, $\deg M\le\deg P\le(m+1)(D+1)/3\le mD$, and $|\mathcal U|\le\sum_{q<m}q\le m^2$. It follows that $K(D,M)\le4m^3D\le 2^n/16<k$.
+By the determinant estimate and Parseval, $L\le\sqrt{mD+1}\,m^{(t+3)m/2}/2$. Since $t\ll D/m^2$, $m\asymp u$ and $u^2\le D$, both cases give $\lgb L\ll nD/u$. Thus the stage bounds are $O(n\,2^{j/2})$ for $j\le 2n/5$ and $O(n\,2^{4j/3-n/3})$ otherwise. The sum of the binary exponents differs by $O(n)$ from the integral
 \[
   \int_0^{2n/5} \frac{x}{2}\,dx \;+\; \int_{2n/5}^{n} \left(\frac{4}{3}x - \frac{1}{3}n\right)dx \;=\; \frac{1}{25}n^2 + \frac{9}{25}n^2 \;=\; \frac{2}{5}n^2.
 \]
-Taking the $n$-th root in Rankin's formula $C_k = n\bigl(2^{n-1}\gamma\prod_{j=0}^{n-2}\lgb(1/\rho_{2^j})\bigr)^{1/n}$ yields $C_k = O(n^2 \cdot 2^{\frac{2}{5}n}) = O(k^{2/5}(\log k)^2)$. \qed
+Using the trivial terminal choice $\gamma=1$ and taking the $n$-th root in Rankin's formula $C_k = n\bigl(2^{n-1}\gamma\prod_{j=0}^{n-2}\lgb(1/\rho_{2^j})\bigr)^{1/n}$ yields $C_k = O(n^2 \cdot 2^{\frac{2}{5}n}) = O(k^{2/5}(\log k)^2)$. \qed
 
 \subsection{Proof of Theorem~\ref{thm:tier6} (One-Polynomial Peeling and Tier-6 Construction)}
 Suppose $M_{\mathrm{prev}}(E)\Phi_q(E)\df^{D+1} x = 0$ on $[0, \rho)^k$ with $\gcd_{\Q[z]}(M_{\mathrm{prev}}(z)(z-1)^{D+1}, \Phi_q(z)) = 1$, so $x = P_0 + u_{\mathrm{prev}} + u_q$ with $u_q \in \ker(\Phi_q(E))$. Applying $M_{\mathrm{prev}}(E)\df^{D+1} \in \Z[E]$ kills $P_0 + u_{\mathrm{prev}}$ and produces an integer sequence $a = M_{\mathrm{prev}}(E)\df^{D+1} u_q \in \ker(\Phi_q(E)) \cap \Z^{\Z}$. If $u_q \ne 0$, coprimality ensures $a \ne 0$; multiplying by any $H(z) \in \Z[z]$ coprime to $\Phi_q(z)$ yields a nonzero integer sequence $H(E)a = H(E)M_{\mathrm{prev}}(E)\df^{D+1} x \in \ker(\Phi_q(E))$. Because $\ker(\Phi_q(E))$ has recurrence order $\varphi(q)$ and $k \ge \deg(H M_{\mathrm{prev}}) + D + 1 + \varphi(q)$, at least one observed entry satisfies $|(H(E)M_{\mathrm{prev}}(E)\df^{D+1} x)_i| \ge 1$, contradicting $L(H M_{\mathrm{prev}}(z-1)^{D+1})\cdot \rho \le 1$.
@@ -253,11 +274,11 @@ Certificate & $D$ & $S_{\mathrm{prev}}$ & Peeled & Cyclotomic Multiplier $H(z)$ 
 
 \begin{table}[t]
 \centering\scriptsize
-\caption{First complete sharpened Tier-6 world-record table ($33 \le k \le 64$, $n=6$, O'Bryant $= 33.941125$). All $32$ bounds are certified in zero-float Lean~4.35.0 (\texttt{Tier6Bounds.lean}) and both independent Python verifiers.}
+\caption{Tier-6 comparison table ($33 \le k \le 64$, $n=6$, O'Bryant $= 33.941125$). All $32$ bounds are certified in zero-float Lean~4.35.0 (\texttt{Tier6Bounds.lean}) and both independent Python verifiers.}
 \label{tab:tier6}
 \begin{tabular}{@{}lclllllrrr@{}}
 \toprule
-Lengths $k$ & Count & $\rho_1$ & $\rho_2$ & $\rho_4$ & $\rho_8$ & $\rho_{16}$ & $\gamma_{k,32}$ & \textbf{New $C_k^{\mathrm{cert}}$} & vs.\ OB \\
+Lengths $k$ & Count & $\rho_1$ & $\rho_2$ & $\rho_4$ & $\rho_8$ & $\rho_{16}$ & $\gamma_{k,32}$ & \textbf{$C_k^{\mathrm{cert}}$} & vs.\ OB \\
 \midrule
 $33\text{--}36$ & 4 & $6/7$  & $11/24$ & $1/5$ & $1/81$ & $1/65536$ & $1$     & $\mathbf{21.090997}$ & $-37.86\%$ \\
 $37\text{--}38$ & 2 & $7/8$  & $11/24$ & $1/5$ & $1/81$ & $1/65536$ & $8/9$   & $\mathbf{20.191938}$ & $-40.51\%$ \\
@@ -286,29 +307,29 @@ For~\eqref{eq:pairwise-id}, let $u_1 \le \dots \le u_k$ be any sorted real tuple
 \emph{Theorem~\ref{thm:atg-bridges}:} Expanding $(w-z)^2 + (-2vw + (\ell+1)v^2) - (-2vz + \ell v^2) = (w - z - v)^2$ and summing over $0 \le \ell \le k-2$ yields the universal quadratic $k$-AP telescope; nonnegativity of squares forces vanishing iff every step $a_{\ell+1}-a_\ell = v$. The detour values $h(1/3) = 1/2$, $h(2/3) = 1/8$, and reset slope $1/(4b^2) = 9/16$ follow directly in $\Q$, while $H(X) + \Delta(S)\lgb(\gamma^{-2}) \ge w(D_A)$ from~\cite[Theorem~8.3]{openaiAT} combined with the equilateral slice-rank bound~\cite[Theorem~12.2]{perelmanAT} yields $27\,\sr(X)^2 \ge \gamma^6 |A|$. Evaluating $I(2,8) = \int_2^8 (1 - 2/r)\frac{dr}{r} = \ln 4 - \frac{3}{4}$ via $10$-term range-reduced $\operatorname{atanh}$ certifies $I(2,8) \in (0.63629, 0.63630)$. Finally, for any finite $3$-AP-free set $A \subset \Z$ with Lagrange basis $L_a(x) = \prod_{u \in A\setminus\{a\}}(x-u)/(a-u)$, the polynomial identity $1 = (\sum_a L_a(x))(\sum_b L_b(y))$ decomposes diagonal terms via $L_a(x)L_a(y)(x-y) = c_a^{-1}(L_a(y)P_A(x) - L_a(x)P_A(y))$ and off-diagonal terms via $P_A(2b-a) \ne 0$ and vanishing of $P_A(2y-x) - P_A(2b-a)$ at $(a,b)$, yielding an explicit B\'ezout identity $P_A(x)Q_1 + P_A(y)Q_2 + P_A(2y-x)Q_3 + ((x-y)t-1)Q_4 = 1$ in $\Q[x,y,t]$. \qed
 
 \FloatBarrier
-\section{Formal Verification Architecture and Honest Scope Boundaries}
+\section{Verification and scope}
 \label{sec:verification}
 
-\subsection{Zero-Mathlib Lean 4.35.0 Six-Kernel Verification Suite}
+\subsection{Lean 4.35.0 and the finite calculations}
 {\raggedright
-The repository \url{https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers} contains a standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{lean/}) compiled with \texttt{autoImplicit = false}, \texttt{relaxedAutoImplicit = false}, zero \texttt{sorry} in \texttt{Solution} and \texttt{PalomarSolution}, zero \texttt{native\_\allowbreak decide}, and zero custom axioms across five modular library files (\texttt{ExactQ.lean}, \texttt{Vandermonde\allowbreak Cyclotomic.lean}, \texttt{Multiplier\allowbreak Peeling.lean}, \texttt{Tier6\allowbreak Bounds.lean}, \texttt{ATGSpectral\allowbreak Barriers.lean}) plus \texttt{NonVacuity.lean}, \texttt{AdversarialTests.lean} (kernel-proved refutations of false targets $C_{64} < 16.139$, $C_{33} < 21.090$, the $3$-AP set $\{0,1,2,4\}$, and non-coprime $\Phi_7$), and \texttt{VerifyAxioms.lean}.\par
+The \href{https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers}{source repository} contains the Lean statements in \texttt{lean/Challenge.lean} and proofs in \texttt{lean/Solution.lean}. In the revision, \texttt{floor\_and\_adjacent\_norms} checks both coefficient masses and the threshold in each of the four displayed rows. The other two additions check the integer polynomial identity and the remainder estimate. The passage to the unit circle is the written argument above.\par
 }
 
 {\raggedright
-Strict axiom auditing via \texttt{lake env lean -DwarningAsError=true VerifyAxioms.lean} confirms every theorem lies strictly within standard Lean~4 axioms: \texttt{target\_\allowbreak first\_\allowbreak complete\_\allowbreak tier6\_\allowbreak world\_\allowbreak records}, \texttt{repeated\_\allowbreak root\_\allowbreak z1\_\allowbreak norms\_\allowbreak exact}, \texttt{vandermonde\_\allowbreak Fm\_\allowbreak exact\_\allowbreak and\_\allowbreak hadamard}, \texttt{two\_\allowbreak phase\_\allowbreak detour\_\allowbreak exact}, \texttt{sac\_\allowbreak scale\_\allowbreak window\_\allowbreak I28\_\allowbreak enclosed}, and the adversarial refutations depend on \textbf{zero axioms} (\texttt{[]}); \texttt{universal\_\allowbreak pairwise\_\allowbreak order\_\allowbreak statistic\_\allowbreak identity}, \texttt{rankin\_\allowbreak code\_\allowbreak reed\_\allowbreak solomon\_\allowbreak duality}, \texttt{k4\_\allowbreak matching\_\allowbreak euclidean\_\allowbreak nogo\_\allowbreak wall}, \texttt{universal\_\allowbreak quadratic\_\allowbreak kAP\_\allowbreak telescope}, and \texttt{optimal\_\allowbreak third\_\allowbreak mult\_\allowbreak fits\_\allowbreak 4D} depend strictly on \texttt{[propext, Quot.sound]}; and the remaining wrapper targets depend only on \texttt{[propext, Classical.choice, Quot.sound]}. Running \texttt{run\_\allowbreak multi\_\allowbreak kernel\_\allowbreak audit.py} verified \texttt{PalomarSolution} across all six ABI-compatible checkers: \texttt{lean} (\texttt{lake build}, $0.85\text{s}$), \texttt{VerifyAxioms} ($0.73\text{s}$), \texttt{leanchecker --fresh} ($47.79\text{s}$), \texttt{leanchecker-\allowbreak paranoid --fresh} ($54.20\text{s}$), \texttt{con-leche} ($4.21\text{s}$), \texttt{con-ron} ($2.25\text{s}$), and Rust \texttt{nanoda\_\allowbreak bin} over $2{,}382$ exported declarations ($3.40\text{s}$), with live \texttt{sorry}-injection rejected in $0.87\text{s}$ (upstream \texttt{lean4lean} lacks Lean~4.35 \texttt{module} header support and is logged as skipped).\par
+Run \texttt{lake build} in \texttt{lean/}, then \texttt{python3 audit\_lean.py} at the root. The script checks 42 named reports against the allowlist \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The historical external checker log predates the revision. The negative comparisons at $16.139$ and $21.090$ apply to the particular rational formulas for $k=64,33$, respectively. They do not exclude better constructions.\par
 }
 
 \subsection{Dual Zero-Shared-Code Zero-Float Python Verifiers}
-Independently of Lean~4, two zero-shared-code pure-stdlib Python scripts using strictly \texttt{int} and \texttt{fractions.Fraction} (zero floating-point operations) verify \texttt{witness\_vandermonde\_atg.json}:
+The scripts use integer and rational calculations to test the supplied witness data.
 \begin{enumerate}
-\item \texttt{verify.py --controls} ($0.92\text{s}$): checks all $26$ Pillar~I polynomial identities, all $7$ one-polynomial coprime peels, all $25$ $D=8$ sliced duals, the universal $D=16$ $1/6561$ dual, all $189{,}847$ $\df^{33}$ rays ($k=37..40$), all $32$ Tier-6 bounds via $20$-term rational $\operatorname{atanh}$, all $408$ Rankin code cut ranks via $\Z/p\Z$ Gaussian elimination, and all ATG/SAC/Nullstellensatz certificates, rejecting $6/6$ adversarial controls.
-\item \texttt{verify\_independent.py --controls} ($0.46\text{s}$): uses completely independent algorithms---M\"obius cyclotomic division, direct basis orthogonality, $33$-fold iterative differencing on all $189{,}847$ rays, big-integer repeated-squaring $\lgb$ bounds on all $32$ Tier-6 records, brute-force codeword enumeration on $152$ Rankin cuts, Mercator $\ln 4$, and explicit $77$-monomial $3$-variable expansion of the Weak Nullstellensatz B\'ezout identity in $\Q[x,y,t]$---rejecting $6/6$ independent blind controls ($12/12$ total).
+\item \texttt{verify.py --controls}: checks all $26$ Pillar~I polynomial identities, all $7$ one-polynomial coprime peels, all $25$ $D=8$ sliced duals, the universal $D=16$ $1/6561$ dual, all $189{,}847$ $\df^{33}$ rays ($k=37..40$), all $32$ Tier-6 bounds via $20$-term rational $\operatorname{atanh}$, all $408$ Rankin code cut ranks via $\Z/p\Z$ Gaussian elimination, and all ATG/SAC/Nullstellensatz certificates, rejecting $6/6$ adversarial controls.
+\item \texttt{verify\_independent.py --controls}: uses alternative algorithms---M\"obius cyclotomic division, direct basis orthogonality, $33$-fold iterative differencing on all $189{,}847$ rays, big-integer repeated-squaring $\lgb$ bounds on all $32$ Tier-6 records, brute-force codeword enumeration on $152$ Rankin cuts, Mercator $\ln 4$, and explicit $77$-monomial $3$-variable expansion of the Weak Nullstellensatz B\'ezout identity in $\Q[x,y,t]$---rejecting $6/6$ independent blind controls ($12/12$ total).
 \end{enumerate}
 
 \subsection{Honest Scope Boundaries and AI-Assistance Disclosure}
-The analytic Rankin digit-transfer and repeated-root sum-of-squares binning proofs (Theorem~\ref{thm:repeated-root}), the asymptotic Parseval--Hadamard--Gauss argument (Theorem~\ref{thm:vandermonde}(3)), and the Gaussian expectation bridge from the kernel-proved 1D order-statistic identity to $\R^d$ (Theorem~\ref{thm:atg-wall}) are established by standard mathematical proof in Section~\ref{sec:proofs} rather than formalized end-to-end over Mathlib measure theory; similarly, the $189{,}847$ $\df^{33}$ ray distinctness checks ($k \in \{37..40\}$) are certified by both zero-float Python verifiers rather than embedded inside Lean~4, while the zero-computation $\gamma_{k,32}$ bounds, all $32$ Tier-6 rational $C_k$ upper bounds, all polynomial peels/duals, and all discrete algebraic theorems are directly kernel-checked across six independent Lean checkers.
+The real and asymptotic arguments in Section~\ref{sec:proofs}, including the digit transfer, determinant estimate and Gaussian expectation bridge, are written proofs. Lean checks finite algebraic statements and rational comparisons. The ray enumeration for $37\le k\le40$ is performed by the two Python verifiers. The analytic transfer from those inputs to a statement about $r_k(N)$ is outside the Lean declarations.
 
-\emph{AI-Assistance Disclosure:} AI coding and theorem-proving assistants were used during exploratory optimization, Lean~4 script generation, figure plotting, and LaTeX drafting. Every proof, exact rational certificate, Python verifier, and Lean~4 theorem statement was audited directly by the author and verified deterministically by independent machine checkers. This manuscript is an unrefereed preprint and has not undergone formal journal peer review. Erd\H{o}s Problem \#142 remains open.
+\emph{Disclosure.} AI tools assisted with discovery, proof engineering, plotting, testing and drafting. This revision includes assistance from Codex. This unrefereed preprint makes no priority claim. Erd\H{o}s Problem \#142 remains open.
 
 \FloatBarrier
 {\raggedright

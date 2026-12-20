@@ -6,15 +6,20 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   verify-python-and-lean:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
 
@@ -25,8 +30,12 @@ jobs:
         run: python3 verify_independent.py --controls
 
       - name: Install elan and Lean 4.35.0
+        working-directory: ${{ runner.temp }}
         run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0
+          curl --fail --location --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check --strict -
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
       - name: Build Zero-Mathlib Lean 4.35.0 Suite
@@ -35,10 +44,8 @@ jobs:
           lean --version
           lake build
 
-      - name: Strict Axiom Audit (-DwarningAsError=true)
-        working-directory: lean
-        run: |
-          lake env lean -DwarningAsError=true VerifyAxioms.lean
+      - name: Verify 42 ordered dependency reports and reject unexpected axioms
+        run: python3 audit_lean.py
 
       - name: Verify Zero sorry/admit/native_decide in Lean Code
         working-directory: lean
@@ -71,7 +78,10 @@ jobs:
           "
 
       - name: Verify SHA-256 Checksums
-        run: sha256sum -c CHECKSUMS.sha256
+        run: |
+          git ls-files -- ':!CHECKSUMS.sha256' | LC_ALL=C sort > "$RUNNER_TEMP/expected"
+          cut -c 67- CHECKSUMS.sha256 | LC_ALL=C sort | diff -u "$RUNNER_TEMP/expected" -
+          sha256sum --check --strict CHECKSUMS.sha256
 
   cross-os-and-static:
     name: Cross-OS Pytest, Linters & Secret Scan (${{ matrix.os }})
@@ -81,8 +91,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
       - name: Install test and lint tools (report-only)
@@ -96,7 +108,7 @@ jobs:
           mypy --ignore-missing-imports verify.py verify_independent.py tests/ || true
       - name: Gitleaks report-only secret scan
         if: runner.os == 'ubuntu-latest'
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@dcedce43c6f43de0b836d1fe38946645c9c638dc # v2
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

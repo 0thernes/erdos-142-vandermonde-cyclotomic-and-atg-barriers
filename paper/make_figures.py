@@ -58,7 +58,7 @@ for D in [8, 16, 32]:
     ax1.plot(xs, ys, "-o", markersize=2.6 if D == 32 else 3.5, linewidth=1.6, color=colors[D], label=f"$D = {D}$")
 
 ax1.axhline(2.0, color="#6b7280", linestyle="--", linewidth=1.1, label="O'Bryant baseline ($2.000$)")
-ax1.axhline(np.sqrt(3), color="#dc2626", linestyle=":", linewidth=1.3, label=r"Optimum $\sqrt{3} \approx 1.732$ ($b = D/3$)")
+ax1.axhline(np.sqrt(3), color="#dc2626", linestyle=":", linewidth=1.3, label=r"Reference $\sqrt{3} \approx 1.732$ ($b = D/3$)")
 ax1.axvline(1/3, color="#dc2626", linestyle=":", linewidth=0.9, alpha=0.55)
 ax1.set_xlabel(r"Multiplicity ratio $b / D$ in $(z+1)^b(z-1)^{D+1}$")
 ax1.set_ylabel(r"Exponential base $L(D, \{2^b\})^{1/D}$")
@@ -71,9 +71,9 @@ ax1.legend(loc="upper center", bbox_to_anchor=(0.50, 0.96), frameon=True, framea
 # Panel B: Vandermonde-Hadamard F_m(z) effective base vs m
 ms = [ent["m"] for ent in W["pillar1_vandermonde_Fm"]]
 L_bases = [ent["L"] ** (1.0 / ent["ord_at_1"]) for ent in W["pillar1_vandermonde_Fm"]]
-had_bases = [m ** (1.0 / (m - 1)) for m in ms]
+had_bases = [(np.sqrt((m+1)*m*(m-1)/6 + 1) * m**(m/2) / 2)**(2/(m*(m-1))) for m in ms]
 ax2.plot(ms, L_bases, "s-", color="#1d4ed8", linewidth=1.9, markersize=5.5, label=r"Exact $L(F_m)^{1/\binom{m}{2}}$")
-ax2.plot(ms, had_bases, "--^", color="#7c3aed", linewidth=1.4, markersize=4.5, label=r"Hadamard $m^{1/(m-1)}$")
+ax2.plot(ms, had_bases, "--^", color="#7c3aed", linewidth=1.4, markersize=4.5, label=r"Hadamard and Parseval bound")
 ax2.axhline(2.0, color="#6b7280", linestyle="--", linewidth=1.1, label="O'Bryant ($2.000$)")
 ax2.axhline(np.sqrt(3), color="#dc2626", linestyle=":", linewidth=1.2, label=r"Pure $(z+1)^{D/3}$ ($\sqrt{3}$)")
 for m, val in zip([3, 5, 7, 9], [L_bases[0], L_bases[2], L_bases[4], L_bases[6]]):
@@ -91,7 +91,7 @@ fig.savefig(os.path.join(FIG_DIR, "fig1_repeated_root_vandermonde.png"), dpi=300
 plt.close(fig)
 
 # ==============================================================================
-# FIGURE 2: First Complete Tier-6 World Records (k=33..64) & D=8/D=16 Gains
+# FIGURE 2: Tier-6 comparison (k=33..64) & D=8/D=16 Gains
 # ==============================================================================
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
 
@@ -100,7 +100,7 @@ c_vals = [float(W["pillar3_tier6_records"][str(k)]["C_decimal"]) for k in ks]
 ob6 = 6.0 * (2.0 ** 2.5)
 
 ax1.axhline(ob6, color="#6b7280", linestyle="--", linewidth=1.3, label=f"O'Bryant uniform ({ob6:.3f})")
-ax1.step(ks, c_vals, where="mid", color="#0f766e", linewidth=2.0, label="New certified Tier-6 $C_k^{\\mathrm{cert}}$")
+ax1.step(ks, c_vals, where="mid", color="#0f766e", linewidth=2.0, label="Tier-6 $C_k^{\\mathrm{cert}}$")
 ax1.scatter(ks, c_vals, color="#0f766e", s=16, zorder=4)
 ax1.fill_between(ks, c_vals, ob6, step="mid", color="#14b8a6", alpha=0.14)
 
@@ -116,7 +116,7 @@ for kx, cy, txt, off in annotations:
 
 ax1.set_xlabel("Progression length $k$ (Tier 6, $n = \\lceil \\log_2 k \\rceil = 6$)")
 ax1.set_ylabel("Certified Rankin constant $C_k^{\\mathrm{cert}}$")
-ax1.set_title(r"(A) First Complete Sharpened Tier-6 Waterfall ($33 \leq k \leq 64$)")
+ax1.set_title(r"(A) Tier-6 comparison ($33 \leq k \leq 64$)")
 ax1.set_xlim(32, 65.5)
 ax1.set_ylim(14.5, 36.2)
 ax1.grid(True, alpha=0.25)

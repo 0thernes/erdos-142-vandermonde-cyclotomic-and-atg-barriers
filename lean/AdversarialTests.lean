@@ -13,13 +13,13 @@ open VandermondeATG.ExactQ
 open VandermondeATG.Tier6Bounds
 open VandermondeATG.ATGSpectralBarriers
 
-/-- Refutes an over-tight false bound C_64 < 16.139 (true C_64 = 16.139457...). -/
+/-- The specific six-factor calculation for k = 64 exceeds this proposed value. -/
 theorem refutes_over_tight_c64_target :
     Q.ltBool (Q.pow (Q.mkPos 16139 1000) 6)
       (tier6Pow6Lower 9 10 11 24 1 5 1 26 1 6561 1 2) = true := by
   decide
 
-/-- Refutes an over-tight false bound C_33 < 21.090 (true C_33 = 21.090997...). -/
+/-- The specific six-factor calculation for k = 33 exceeds this proposed value. -/
 theorem refutes_over_tight_c33_target :
     Q.ltBool (Q.pow (Q.mkPos 21090 1000) 6)
       (tier6Pow6Lower 6 7 11 24 1 5 1 81 1 65536 1 1) = true := by
