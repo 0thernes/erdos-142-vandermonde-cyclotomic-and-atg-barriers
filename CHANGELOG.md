@@ -4,6 +4,8 @@ All notable changes to `erdos-142-vandermonde-cyclotomic-and-atg-barriers` are d
 
 ## Working revision after 1.0.2 · 20 December 2026
 
+- Remove the unused interpreter directives from the two non-executable Python files. This resolves both Linux Ruff EXE001 diagnostics in [run 50679443184](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/actions/runs/50679443184). Use the documented Python commands.
+
 - Correct the Linux condition that skipped Ruff, mypy and Gitleaks in [run 50677167824](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/actions/runs/50677167824). Require Ruff and mypy on Linux. Keep the secret scan advisory and surface a warning if it fails.
 - Replace floating-point division in the Tier-6 ceiling with integer arithmetic. Add a regression test covering every pair in the verifier and one larger case. The 459 existing ceilings are unchanged.
 

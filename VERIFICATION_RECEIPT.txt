@@ -1,3 +1,9 @@
+20 December 2026 portability correction based on 258b94517fe8f1ec7c94e585d3ccf727456a0e48
+Run 50679443184 failed on two Linux EXE001 diagnostics absent from the
+Windows check. Both verifiers have mode 100644 and run via Python 3.
+Removing the unused interpreter directives preserves their Python syntax
+trees. The workflow still runs the complete isolated Ruff check.
+
 20 December 2026 verification update based on 7d585acf72410ea95e95591f4e93d46b19cd9ddf
 Python 3.12.10 ran both standard-library verifiers. Each rejected all six controls.
 The 459 Tier-6 ceilings match the previous results and use integer arithmetic.

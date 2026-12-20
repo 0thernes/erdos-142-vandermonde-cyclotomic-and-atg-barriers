@@ -8,3 +8,4 @@
 | 2026-12-16T16:50Z | `v1.0.2` (`e56ee3c`) | Full Build Standard v1.2.0 hardening (`repo.yaml`, `AGENTS`/`CLAUDE`/`GEMINI`/`llms`, `justfile`, `docs/`, `tests/test_suite.py`, cross-OS CI, SLSA release workflow) | **PASS** |
 | 2026-12-20 | Working revision after `e56ee3c` | Repeated-root checks, paper, archive and dependency audit. See [receipt](../VERIFICATION_RECEIPT.txt). | Local replay |
 | 2026-12-20 | Working revision after `7d585ac` | Python 3.12, both verifiers, Tier-6 ceilings, Ruff and mypy. See [receipt](../VERIFICATION_RECEIPT.txt). | Local replay |
+| 2026-12-20 | `258b945` | Hosted Linux Ruff found two EXE001 errors. Removed the interpreter directives and compared Python syntax trees. | Local replay after correction |
