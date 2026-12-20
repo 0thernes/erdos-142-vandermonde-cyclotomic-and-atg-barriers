@@ -84,7 +84,7 @@ jobs:
           sha256sum --check --strict CHECKSUMS.sha256
 
   cross-os-and-static:
-    name: Cross-OS Pytest, Linters & Secret Scan (${{ matrix.os }})
+    name: Python tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -97,18 +97,41 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
-      - name: Install test and lint tools (report-only)
-        run: python -m pip install pytest hypothesis ruff mypy
-      - name: Run pytest & hypothesis test suite
+      - name: Install test tools
+        run: python -m pip install pytest==9.2.0 hypothesis==6.177.1
+      - name: Run pytest and Hypothesis tests
         run: python -m pytest -v tests/
-      - name: Report-only ruff and mypy checks
-        if: runner.os == 'ubuntu-latest'
-        run: |
-          ruff check verify.py verify_independent.py tests/ || true
-          mypy --ignore-missing-imports verify.py verify_independent.py tests/ || true
-      - name: Gitleaks report-only secret scan
-        if: runner.os == 'ubuntu-latest'
+      - name: Install static analysis tools
+        if: runner.os == 'Linux'
+        run: python -m pip install ruff==0.17.8 mypy==2.5.0
+      - name: Ruff checks
+        if: runner.os == 'Linux'
+        run: python -m ruff check --isolated verify.py verify_independent.py audit_lean.py tests/
+      - name: Type check including unannotated function bodies
+        if: runner.os == 'Linux'
+        run: python -m mypy --check-untyped-defs verify.py verify_independent.py audit_lean.py tests/
+
+  secret-scan:
+    name: Gitleaks (advisory)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Scan changes
+        id: scan
         uses: gitleaks/gitleaks-action@dcedce43c6f43de0b836d1fe38946645c9c638dc # v2
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"
+          GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "false"
+      - name: Signal an incomplete or unsuccessful scan
+        if: always() && steps.scan.outcome != 'success'
+        run: |
+          echo "::warning::Gitleaks did not report success. Inspect the scan step."
+          echo "Gitleaks did not report success. Inspect the scan step." >> "$GITHUB_STEP_SUMMARY"

@@ -85,8 +85,8 @@ items:
   B14: {status: done, evidence: "verify.py / verify_independent.py re-run invariance and clean-room tarball rebuild invariance"}
   B15: {status: n/a, note: "No C/C++/asm code"}
   B16: {status: n/a, note: "No C/C++/asm code"}
-  B17: {status: done, evidence: "ruff report-only step in .github/workflows/verify.yml"}
-  B18: {status: done, evidence: "mypy report-only + Lean strict autoImplicit=false in .github/workflows/verify.yml"}
+  B17: {status: done, evidence: "Ruff, required on Linux in .github/workflows/verify.yml"}
+  B18: {status: done, evidence: "mypy --check-untyped-defs, required on Linux in .github/workflows/verify.yml"}
   B19: {status: n/a, note: "Single-threaded deterministic verification"}
   B20: {status: n/a, note: "100% zero-float Fraction/integer verification core"}
   B21: {status: n/a, note: "Not a networked service"}
@@ -103,7 +103,7 @@ items:
   B32: {status: n/a, note: "Exact deterministic proofs"}
   B33: {status: n/a, note: "No ML models"}
   B34: {status: n/a, note: "No runtime AI calls"}
-  B35: {status: done, evidence: "gitleaks report-only secret scan in .github/workflows/verify.yml"}
+  B35: {status: done, evidence: "Advisory Gitleaks job with failure warning in .github/workflows/verify.yml"}
   B36: {status: done, evidence: "docs/threat-model.md"}
   B37: {status: done, evidence: "CHECKSUMS.sha256 verified in CI and SHA256SUMS generated in release.yml"}
   B38: {status: done, evidence: ".github/workflows/release.yml uses actions/attest-build-provenance"}

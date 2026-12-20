@@ -1,3 +1,11 @@
+20 December 2026 verification update based on 7d585acf72410ea95e95591f4e93d46b19cd9ddf
+Python 3.12.10 ran both standard-library verifiers. Each rejected all six controls.
+The 459 Tier-6 ceilings match the previous results and use integer arithmetic.
+Ruff 0.17.8 and mypy 2.5.0 with --check-untyped-defs passed on the two
+verifiers, audit_lean.py and both test files. See REPLICATION.md for commands.
+The previous CI run skipped both static analysis and the advisory secret scan.
+The records below refer to earlier revisions. No external review is implied.
+
 20 December 2026 working revision, based on e56ee3cfc190b6de0285f91f9fd31d302dd84fb4
 The manifest identifies the files. Reproduction instructions are in REPLICATION.md.
 

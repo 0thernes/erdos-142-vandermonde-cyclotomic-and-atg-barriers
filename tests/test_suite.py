@@ -18,9 +18,9 @@ def test_version_and_metadata_consistency() -> None:
     ver = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     assert re.fullmatch(r"\d+\.\d+\.\d+", ver)
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert re.search(rf"^## \[?v?{re.escape(ver)}\]?", changelog, re.M)
+    assert re.search(rf"^## \[?v?{re.escape(ver)}\]?", changelog, re.MULTILINE)
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert re.search(rf'^version:\s*"{re.escape(ver)}"', cff, re.M)
+    assert re.search(rf'^version:\s*"{re.escape(ver)}"', cff, re.MULTILINE)
     zenodo = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
     assert zenodo["version"] == ver
 
@@ -51,7 +51,7 @@ def test_no_unformed_llc_or_forbidden_lean_tokens() -> None:
     ]
     for rel in lean_files:
         txt = (ROOT / rel).read_text(encoding="utf-8")
-        txt = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+        txt = re.sub(r"/-.*?-/", "", txt, flags=re.DOTALL)
         txt = re.sub(r"--.*", "", txt)
         assert not re.search(r"\b(sorry|admit|native_decide)\b", txt), rel
 
@@ -72,6 +72,7 @@ def test_dual_zero_float_verifiers_pass() -> None:
         proc = subprocess.run(
             [sys.executable, str(ROOT / script), "--controls"],
             cwd=ROOT,
+            check=False,
             capture_output=True,
             text=True,
         )

@@ -1,8 +1,7 @@
 """Check the selected declarations against Lean 4.35's dependency reports."""
-from pathlib import Path
 import re
 import subprocess
-
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "lean"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -11,7 +10,7 @@ REQUIRED = {"floor_third_remainder", "cubic_block_identity", "floor_and_adjacent
 
 def targets():
     source = (ROOT / "VerifyAxioms.lean").read_text("utf8")
-    names = re.findall(r"^#print axioms ([\w.]+)$", source, re.M)
+    names = re.findall(r"^#print axioms ([\w.]+)$", source, re.MULTILINE)
     if (len(names) != 42 or len(set(names)) != 42 or not REQUIRED.issubset(
             name.rsplit(".", 1)[-1] for name in names)):
         raise ValueError("Expected 42 distinct declarations including the three revision checks")
@@ -41,7 +40,7 @@ def check_reports(text, expected):
 def main():
     names = targets()
     p = subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "VerifyAxioms.lean"],
-                       cwd=ROOT, capture_output=True, encoding="utf8")
+                       cwd=ROOT, check=False, capture_output=True, encoding="utf8")
     print(p.stdout, end="")
     if p.stderr.strip():
         raise RuntimeError(p.stderr)

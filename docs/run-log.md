@@ -7,3 +7,4 @@
 | 2026-12-16T15:11Z | `fd17200` | Honest asymptotic framing (`ZachL111` polylog note), standing/CI caveats, updated `VERIFICATION_RECEIPT.txt`, Ubuntu CI `49829280349` | **PASS** |
 | 2026-12-16T16:50Z | `v1.0.2` (`e56ee3c`) | Full Build Standard v1.2.0 hardening (`repo.yaml`, `AGENTS`/`CLAUDE`/`GEMINI`/`llms`, `justfile`, `docs/`, `tests/test_suite.py`, cross-OS CI, SLSA release workflow) | **PASS** |
 | 2026-12-20 | Working revision after `e56ee3c` | Repeated-root checks, paper, archive and dependency audit. See [receipt](../VERIFICATION_RECEIPT.txt). | Local replay |
+| 2026-12-20 | Working revision after `7d585ac` | Python 3.12, both verifiers, Tier-6 ceilings, Ruff and mypy. See [receipt](../VERIFICATION_RECEIPT.txt). | Local replay |

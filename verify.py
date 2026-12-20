@@ -18,7 +18,7 @@ import os
 import time
 from fractions import Fraction as F
 from itertools import combinations, product
-from math import comb, ceil, gcd
+from math import comb, gcd
 
 
 def poly_mul(a, b):
@@ -140,8 +140,8 @@ def log2_upper_exact(x: F, terms: int = 20) -> F:
         raise ValueError("log2_upper_exact requires x >= 1")
     if x == 1:
         return F(0)
-    lnx_lo, lnx_hi = ln_bounds(x, terms=terms)
-    ln2_lo, ln2_hi = ln_bounds(F(2), terms=terms)
+    _, lnx_hi = ln_bounds(x, terms=terms)
+    ln2_lo, _ = ln_bounds(F(2), terms=terms)
     return lnx_hi / ln2_lo
 
 
@@ -279,13 +279,18 @@ def verify_pillar2(data):
 # ==============================================================================
 # PILLAR 3: DELTA^{33} RAYS & ALL 32 TIER-6 (k=33..64) CERTIFIED BOUNDS
 # ==============================================================================
+def minimum_m(k: int, degree: int, t: int) -> int:
+    """Return the least m with m * (t + 1) >= k - degree, for t >= 0."""
+    return (k - degree + t) // (t + 1)
+
+
 def check_delta33_rays(k, sz, inject_collision=False):
     nrows = k - 33
     cols = [
         tuple(((-1) ** (33 - (c - r))) * comb(33, c - r) if 0 <= c - r <= 33 else 0 for r in range(nrows))
         for c in range(k)
     ]
-    seen = set()
+    seen: set[tuple[int, ...]] = set()
     cnt = 0
     for sub in combinations(range(k), sz):
         vec = [sum(cols[c][r] for c in sub) for r in range(nrows)]
@@ -328,14 +333,13 @@ def verify_pillar3(data, inject_ray_collision=False):
             # Either valid by Proposition thin (with rank-1 exclusions at 37..40) or by monotonicity from k-1!
             zero_comp_ok = True
             for t in range(1, k - D):
-                m_min = ceil((k - D) / (t + 1))
+                m_min = minimum_m(k, D, t)
                 r_max = t + 1 + D // m_min
                 if r_max < t + 2:
                     continue
                 g_pair = F(r_max - t - 1, r_max - 1)
-                if g_pair > g_claimed:
-                    if not (t == 1 and k in (37, 38, 39, 40)):
-                        zero_comp_ok = False
+                if g_pair > g_claimed and not (t == 1 and k in (37, 38, 39, 40)):
+                    zero_comp_ok = False
             if not zero_comp_ok and g_claimed < prev_gamma:
                 raise ValueError(f"Tier-6 gamma_{k},32 = {g_claimed} is NOT certified!")
         prev_gamma = min(prev_gamma, g_claimed)
@@ -422,12 +426,15 @@ def verify_pillars_4_5_6(data):
         raise ValueError("Detour linear saving slope 1/(4b^2) != 9/16!")
 
     # Quadratic k-AP degeneration telescope across k=3..8
+    def gam(index: int, z: int, v: int) -> int:
+        return -2 * v * z + index * v * v
+
     for k in range(3, 9):
         for seq in ([2 + 7 * i for i in range(k)], [i * i for i in range(k)]):
             for v in (-3, 0, 7):
-                gam = lambda l, z: -2 * v * z + l * v * v
-                lhs = sum((seq[l + 1] - seq[l]) ** 2 + gam(l + 1, seq[l + 1]) - gam(l, seq[l]) for l in range(k - 1))
-                rhs = sum(((seq[l + 1] - seq[l]) - v) ** 2 for l in range(k - 1))
+                lhs = sum((seq[i + 1] - seq[i]) ** 2 + gam(i + 1, seq[i + 1], v) - gam(i, seq[i], v)
+                          for i in range(k - 1))
+                rhs = sum(((seq[i + 1] - seq[i]) - v) ** 2 for i in range(k - 1))
                 if lhs != rhs:
                     raise ValueError("Quadratic k-AP telescope identity failed!")
 

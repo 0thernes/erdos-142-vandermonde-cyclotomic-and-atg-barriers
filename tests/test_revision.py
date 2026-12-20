@@ -1,12 +1,12 @@
 """Independent checks for the revised finite examples and replay procedure."""
+import tarfile
 from math import comb
 from pathlib import Path
-import tarfile
 
 import pytest
 
 from audit_lean import check_reports, targets
-
+from verify import minimum_m
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,6 +25,15 @@ def test_repeated_root_coefficients(degree, offset, expected, threshold):
     assert 3 * degree + b + 1 == threshold <= 4 * degree
     source = (ROOT / "paper/main.tex").read_text("utf8")
     assert f"{degree} & {b} & {expected} & {threshold} &" in source
+
+
+def test_tier6_integer_ceiling() -> None:
+    for k in range(37, 64):
+        for t in range(1, k - 32):
+            m = minimum_m(k, 32, t)
+            assert (m - 1) * (t + 1) < k - 32 <= m * (t + 1)
+    # A float would round the odd numerator before the ceiling.
+    assert minimum_m(32 + 2**54 + 1, 32, 1) == 2**53 + 1
 
 
 def test_complete_reports():
@@ -47,4 +56,6 @@ def test_distributed_sources():
         assert sorted(archive.getnames()) == sorted(expected)
         for member in archive:
             assert member.isfile()
-            assert archive.extractfile(member).read() == (paper / member.name).read_bytes()
+            data = archive.extractfile(member)
+            assert data is not None
+            assert data.read() == (paper / member.name).read_bytes()

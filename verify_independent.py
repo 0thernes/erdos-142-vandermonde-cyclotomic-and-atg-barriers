@@ -25,7 +25,7 @@ import os
 import time
 from fractions import Fraction as Fr
 from itertools import combinations, product
-from math import gcd, ceil
+from math import gcd
 
 
 # ==============================================================================
@@ -180,6 +180,9 @@ def has_no_common_root_with_phi_p(H, p):
 # ==============================================================================
 # INDEPENDENT 3-VARIABLE POLYNOMIAL RING Q[x, y, t] FOR WEAK NULLSTELLENSATZ
 # ==============================================================================
+Polynomial = dict[tuple[int, int, int], Fr]
+
+
 def mv_add(P, Q, sign=1):
     R = dict(P)
     for mon, c in Q.items():
@@ -192,7 +195,7 @@ def mv_add(P, Q, sign=1):
 
 
 def mv_mul(P, Q):
-    R = {}
+    R: Polynomial = {}
     for (a1, b1, c1), v1 in P.items():
         for (a2, b2, c2), v2 in Q.items():
             k = (a1 + a2, b1 + b2, c1 + c2)
@@ -256,7 +259,8 @@ def verify_explicit_nullstellensatz_identity(A):
         # f(x,y) = sum c_{i,j} x^i y^j with f(a,b)=0
         # x^i y^j - a^i b^j = (x^i - a^i) y^j + a^i (y^j - b^j)
         # where x^i - a^i = (x - a) * sum_{r=0}^{i-1} x^r a^{i-1-r}!
-        g1, g2 = {}, {}
+        g1: Polynomial = {}
+        g2: Polynomial = {}
         for (i, j, k), coeff in f_poly.items():
             assert k == 0
             if i > 0:
@@ -272,7 +276,10 @@ def verify_explicit_nullstellensatz_identity(A):
         g2 = {k: v for k, v in g2.items() if v != 0}
         return g1, g2
 
-    Q1, Q2, Q3, Q4 = {}, {}, {}, {}
+    Q1: Polynomial = {}
+    Q2: Polynomial = {}
+    Q3: Polynomial = {}
+    Q4: Polynomial = {}
     La_x = {a: build_La(X, a) for a in A}
     La_y = {b: build_La(Y, b) for b in A}
 
@@ -307,7 +314,7 @@ def verify_explicit_nullstellensatz_identity(A):
             Q2 = mv_add(Q2, mv_scale(mv_mul(Lx, g2), Fr(-1, cb * val)))
 
     # EXPAND THE ENTIRE POLYNOMIAL COMBINATION IDENTICALLY IN Q[x, y, t]!
-    total = {}
+    total: Polynomial = {}
     total = mv_add(total, mv_mul(P1, Q1))
     total = mv_add(total, mv_mul(P2, Q2))
     total = mv_add(total, mv_mul(P3, Q3))
