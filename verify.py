@@ -415,7 +415,8 @@ def verify_pillars_4_5_6(data):
     # Pillar 5: Two-phase circuit detour exact rational identities & k-AP quadratic telescope
     p5 = data["pillar5_detour_and_telescope"]
     a_pt, b_pt = F(p5["detour_a"]), F(p5["detour_b"])
-    h = lambda x: (1 - x) / (4 * x)
+    def h(x: F) -> F:
+        return (1 - x) / (4 * x)
     if h(a_pt) != F(p5["h_a"]) or h(b_pt) != F(p5["h_b"]):
         raise ValueError("Two-phase detour h(x) mismatch!")
     # Reset slope at b=2/3: d/ddelta [-(1-b)^2/(4*b)... wait check exact rational linear saving!]

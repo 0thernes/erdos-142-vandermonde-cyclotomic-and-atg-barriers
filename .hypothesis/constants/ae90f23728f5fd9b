@@ -1,0 +1,4 @@
+# file: Z:\[Vibe Coded (AI)]\ANTIGRAVITY\erdos-142-vandermonde-cyclotomic-and-atg-barriers\audit_lean.py
+# hypothesis_version: 6.138.15
+
+[', ', ',\\r?\\n\\s+', '.', 'Classical.choice', 'Quot.sound', 'VerifyAxioms.lean', '__main__', 'cubic_block_identity', 'env', 'lake', 'lean', 'propext', 'utf8']

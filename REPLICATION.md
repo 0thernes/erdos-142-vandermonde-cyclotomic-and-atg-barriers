@@ -1,6 +1,6 @@
-# Reproduce the working edition
+# Reproduce release v1.0.3
 
-Start from a clean checkout. Save `git rev-parse HEAD` and compare it to a trusted revision. The branch may move. The package metadata retains the 1.0.2 release line. Use [the historical tree](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/tree/e56ee3cfc190b6de0285f91f9fd31d302dd84fb4) to reproduce the earlier edition.
+Start from a clean checkout of tag `v1.0.3` (or save `git rev-parse HEAD` and compare it to a trusted revision). Use [the historical tree](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/tree/e56ee3cfc190b6de0285f91f9fd31d302dd84fb4) to reproduce the earlier `v1.0.2` edition.
 
 With Python 3.12, pytest, Hypothesis, elan and GNU coreutils available, run the following at the root.
 
@@ -13,7 +13,7 @@ python3 audit_lean.py
 python3 -m pytest -q tests/
 ~~~
 
-Both verifiers must reject six corruptions apiece. Inspect the audit for 42 reports. The build uses the pinned Lean 4.35.0 toolchain. The [historical checker suite](lean/MULTI_KERNEL_AUDIT.json) has separate binary dependencies and predates the working edition.
+Both verifiers must reject six corruptions apiece. Inspect the audit for 42 reports. The build uses the pinned Lean 4.35.0 toolchain. The [multi-checker suite](lean/MULTI_KERNEL_AUDIT.json) has separate local binary dependencies and was replayed cleanly on the 42-report `v1.0.3` Lean sources.
 
 ### Python checks in continuous integration
 

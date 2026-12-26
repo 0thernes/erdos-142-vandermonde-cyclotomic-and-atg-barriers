@@ -3,6 +3,6 @@
 > Zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (`0TH-2026-062` / `R152`) establishing six groups of results across repeated-root Vandermonde-cyclotomic towers, Tier-6 lower bounds ($33 \le k \le 64$), and Euclidean spectral-width barriers for Erdős Problem #142.
 
 - **Author:** Alexander Stephen Donahue (`0thernes`, ORCID `0009-0006-8168-9648`, Spokane, Washington, USA)
-- **Status:** Working revision after (`v1.0.2`), not externally peer reviewed. Erdős Problem #142 remains **OPEN worldwide**.
+- **Status:** Release `v1.0.3` (2026-12-26), not externally peer reviewed. Erdős Problem #142 remains **OPEN worldwide**.
 - **Verify:** `python3 verify.py --controls && python3 verify_independent.py --controls && (cd lean && lake build) && python3 audit_lean.py`
 - **Primary Docs:** [README.md](README.md) · [CLAIMS.md](CLAIMS.md) · [LIMITATIONS.md](LIMITATIONS.md) · [STATEMENT_FIDELITY.md](STATEMENT_FIDELITY.md) · [REPLICATION.md](REPLICATION.md) · [VERIFICATION_RECEIPT.txt](VERIFICATION_RECEIPT.txt)

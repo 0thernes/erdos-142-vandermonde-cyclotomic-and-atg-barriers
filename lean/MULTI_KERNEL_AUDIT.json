@@ -2,23 +2,23 @@
   "1_lean_lake_build": {
     "ok": true,
     "rc": 0,
-    "sec": 0.85
+    "sec": 1.59
   },
   "2_verify_axioms_strict": {
     "ok": true,
     "rc": 0,
-    "sec": 0.73,
-    "stdout": "'Solution.t1_repeated_root_and_vandermonde_tower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t2_one_poly_peeling_and_d8_d16_duals' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t3_first_complete_tier6_world_records' does not depend on any axioms\n'Solution.t4_rankin_code_spectral_width_and_k4_nogo' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t5_quadratic_kAP_telescope_and_detour_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t6_sac_scale_window_and_nullstellensatz' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VandermondeATG.Palomar.target_repeated_root_and_vandermonde_tower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Palomar.target_one_poly_peeling_and_d8_d16_duals' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Palomar.target_first_complete_tier6_world_records' does not depend on any axioms\n'VandermondeATG.Palomar.target_rankin_code_spectral_width_and_k4_nogo' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Palomar.target_quadratic_kAP_telescope_and_detour_rigidity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Palomar.target_sac_scale_window_and_nullstellensatz' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.VandermondeCyclotomic.optimal_third_mult_fits_4D' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.VandermondeCyclotomic.repeated_root_z1_norms_exact' does not depend on any axioms\n'VandermondeATG.VandermondeCyclotomic.vandermonde_Fm_exact_and_hadamard' does not depend on any axioms\n'VandermondeATG.MultiplierPeeling.dual_strict_contradiction_principle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.MultiplierPeeling.all_7_one_poly_peels_and_coprimality' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.MultiplierPeeling.d8_p5_all_25_sliced_duals_k49' depends on axioms: [propext]\n'VandermondeATG.MultiplierPeeling.d16_p3_universal_dual_6561_k50' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Tier6Bounds.tier6_gamma32_thin_set_bounds' does not depend on any axioms\n'VandermondeATG.Tier6Bounds.all_tier6_bounds_k33_64_certified' does not depend on any axioms\n'VandermondeATG.Tier6Bounds.strict_dominance_over_obryant_tier6' does not depend on any axioms\n'VandermondeATG.ATGSpectralBarriers.universal_pairwise_order_statistic_identity' depends on axioms: [propext,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.rankin_code_reed_solomon_duality' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.k4_matching_euclidean_nogo_wall' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.convex_quadrilateral_spectral_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.convex_pentagon_spectral_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.universal_quadratic_kAP_telescope' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.quadStepDeviationSum_eq_zero_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.two_phase_detour_exact' does not depend on any axioms\n'VandermondeATG.ATGSpectralBarriers.noisy_capset_rigidity_nonvanishing' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.sac_scale_window_I28_enclosed' does not depend on any axioms\n'VandermondeATG.ATGSpectralBarriers.two_leaf_T_over_3_conservation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.weak_nullstellensatz_obstruction' depends on axioms: [propext]\n'VandermondeATG.ATGSpectralBarriers.stanley4_nullstellensatz_3ap_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.NonVacuity.nonvac_pythagorean_rectangle_k4' does not depend on any axioms\n'VandermondeATG.AdversarialTests.refutes_over_tight_c64_target' does not depend on any axioms\n'VandermondeATG.AdversarialTests.refutes_over_tight_c33_target' does not depend on any axioms\n'VandermondeATG.AdversarialTests.refutes_3ap_containing_set' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    "sec": 1.84,
+    "stdout": "'Solution.t1_repeated_root_and_vandermonde_tower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t2_one_poly_peeling_and_d8_d16_duals' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t3_first_complete_tier6_world_records' does not depend on any axioms\n'Solution.t4_rankin_code_spectral_width_and_k4_nogo' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t5_quadratic_kAP_telescope_and_detour_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Solution.t6_sac_scale_window_and_nullstellensatz' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VandermondeATG.Palomar.target_repeated_root_and_vandermonde_tower' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Palomar.target_one_poly_peeling_and_d8_d16_duals' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Palomar.target_first_complete_tier6_world_records' does not depend on any axioms\n'VandermondeATG.Palomar.target_rankin_code_spectral_width_and_k4_nogo' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Palomar.target_quadratic_kAP_telescope_and_detour_rigidity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Palomar.target_sac_scale_window_and_nullstellensatz' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.VandermondeCyclotomic.optimal_third_mult_fits_4D' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.VandermondeCyclotomic.repeated_root_z1_norms_exact' does not depend on any axioms\n'VandermondeATG.VandermondeCyclotomic.floor_third_remainder' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.VandermondeCyclotomic.cubic_block_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'VandermondeATG.VandermondeCyclotomic.floor_and_adjacent_norms' does not depend on any axioms\n'VandermondeATG.VandermondeCyclotomic.vandermonde_Fm_exact_and_hadamard' does not depend on any axioms\n'VandermondeATG.MultiplierPeeling.dual_strict_contradiction_principle' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.MultiplierPeeling.all_7_one_poly_peels_and_coprimality' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.MultiplierPeeling.d8_p5_all_25_sliced_duals_k49' depends on axioms: [propext]\n'VandermondeATG.MultiplierPeeling.d16_p3_universal_dual_6561_k50' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.Tier6Bounds.tier6_gamma32_thin_set_bounds' does not depend on any axioms\n'VandermondeATG.Tier6Bounds.all_tier6_bounds_k33_64_certified' does not depend on any axioms\n'VandermondeATG.Tier6Bounds.strict_dominance_over_obryant_tier6' does not depend on any axioms\n'VandermondeATG.ATGSpectralBarriers.universal_pairwise_order_statistic_identity' depends on axioms: [propext,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.rankin_code_reed_solomon_duality' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.k4_matching_euclidean_nogo_wall' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.convex_quadrilateral_spectral_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.convex_pentagon_spectral_law' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.universal_quadratic_kAP_telescope' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.quadStepDeviationSum_eq_zero_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.two_phase_detour_exact' does not depend on any axioms\n'VandermondeATG.ATGSpectralBarriers.noisy_capset_rigidity_nonvanishing' depends on axioms: [propext, Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.sac_scale_window_I28_enclosed' does not depend on any axioms\n'VandermondeATG.ATGSpectralBarriers.two_leaf_T_over_3_conservation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.ATGSpectralBarriers.weak_nullstellensatz_obstruction' depends on axioms: [propext]\n'VandermondeATG.ATGSpectralBarriers.stanley4_nullstellensatz_3ap_free' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'VandermondeATG.NonVacuity.nonvac_pythagorean_rectangle_k4' does not depend on any axioms\n'VandermondeATG.AdversarialTests.refutes_over_tight_c64_target' does not depend on any axioms\n'VandermondeATG.AdversarialTests.refutes_over_tight_c33_target' does not depend on any axioms\n'VandermondeATG.AdversarialTests.refutes_3ap_containing_set' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "3_leanchecker_fresh": {
     "ok": true,
     "rc": 0,
-    "sec": 47.79
+    "sec": 80.75
   },
   "4_leanchecker_paranoid": {
     "ok": true,
     "rc": 0,
-    "sec": 54.2
+    "sec": 90.64
   },
   "note_lean4lean": {
     "ok": true,
@@ -28,22 +28,22 @@
   "5_con_leche": {
     "ok": true,
     "rc": 0,
-    "sec": 4.21
+    "sec": 9.7
   },
   "6_con_ron": {
     "ok": true,
     "rc": 0,
-    "sec": 2.25
+    "sec": 4.65
   },
   "7_nanoda_bin_rust": {
     "ok": true,
     "rc": 0,
-    "sec": 3.4,
+    "sec": 6.3,
     "stdout": "Checked 2382 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]"
   },
   "8_live_tamper_rejected": {
     "ok": true,
     "rc": 1,
-    "sec": 0.87
+    "sec": 1.32
   }
 }

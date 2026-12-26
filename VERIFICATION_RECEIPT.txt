@@ -1,3 +1,17 @@
+26 December 2026 release v1.0.3 (packaging 9ee0db46907147f503b484c1071e0177ca4b9bb9)
+Replayed the complete 6-checker Lean 4.35.0 suite on the 42-report v1.0.3 Lean
+sources (lean/MULTI_KERNEL_AUDIT.json): lean (1.59s), VerifyAxioms strict 42/42
+reports (1.84s; audit_lean.py PASS), leanchecker --fresh (80.75s),
+leanchecker-paranoid --fresh (90.64s), con-leche (9.70s), con-ron (4.65s),
+Rust nanoda_bin (6.30s, Checked 2382 declarations with no typechecker errors),
+and live sorry-tamper rejection (rc=1, 1.32s); lean4lean skipped (Lean 4.35
+module header). Both pure-stdlib zero-float Python verifiers rejected 6/6
+negative controls each (12/12 total). Frozen artifacts:
+- dist/Donahue_2026_Vandermonde_Cyclotomic_ATG_Barriers.pdf (1,017,493 B,
+  sha256 d5539594ab82d3068f11863246248f37ddee45991b45cfc0a22fb4696e71561b)
+- dist/arxiv_submission.tar.gz (772,650 B,
+  sha256 172c1cd031a7c0c1e054a03824c1cad8492a84b58113ba64af5a0f6f01670c58)
+
 20 December 2026 portability correction based on 258b94517fe8f1ec7c94e585d3ccf727456a0e48
 Run 50679443184 failed on two Linux EXE001 diagnostics absent from the
 Windows check. Both verifiers have mode 100644 and run via Python 3.

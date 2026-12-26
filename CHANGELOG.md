@@ -2,7 +2,13 @@
 
 All notable changes to `erdos-142-vandermonde-cyclotomic-and-atg-barriers` are documented in this file.
 
-## Working revision after 1.0.2 · 20 December 2026
+## [1.0.3] - 2026-12-26
+### Released & Re-Audited
+- Formalized the 20 December 2026 working revision as tagged release `v1.0.3`, bundling the revised 42-declaration Lean 4.35.0 suite (`floor_third_remainder`, `cubic_block_identity`, `floor_and_adjacent_norms`), updated AMS-LaTeX PDF (`1,017,493` bytes) & clean-room arXiv tarball (`772,650` bytes), integer Tier-6 ceiling checks (`tests/test_revision.py`), and required Linux `ruff` + `mypy --check-untyped-defs` CI gates.
+- Re-executed the complete 6-checker independent Lean 4.35.0 audit (`lean`, `VerifyAxioms` 42/42 reports, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche`, `con-ron`, Rust `nanoda_bin` 2,382 decls, plus live `sorry`-tamper rejection) on the revised Lean sources (`lean/MULTI_KERNEL_AUDIT.json`).
+- Synchronized `VERSION`, `CITATION.cff`, `.zenodo.json`, `lean/lakefile.toml`, `CHECKSUMS.sha256`, and `VERIFICATION_RECEIPT.txt` for Zenodo DOI deposit and `0thernes-research-archive` pin bump.
+
+### Included 20 December 2026 Working-Revision Changes
 
 - Remove the unused interpreter directives from the two non-executable Python files. This resolves both Linux Ruff EXE001 diagnostics in [run 50679443184](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/actions/runs/50679443184). Use the documented Python commands.
 

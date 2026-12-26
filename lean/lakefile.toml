@@ -1,5 +1,5 @@
 name = "vandermonde_cyclotomic_atg"
-version = "1.0.2"
+version = "1.0.3"
 defaultTargets = ["VandermondeATG", "Solution", "PalomarSolution", "NonVacuity", "AdversarialTests", "VerifyAxioms"]
 
 [leanOptions]
