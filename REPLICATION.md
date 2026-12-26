@@ -1,6 +1,6 @@
-# Reproduce release v1.0.3
+# Reproduce release v1.0.4
 
-Start from a clean checkout of tag `v1.0.3` (or save `git rev-parse HEAD` and compare it to a trusted revision). Use [the historical tree](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/tree/e56ee3cfc190b6de0285f91f9fd31d302dd84fb4) to reproduce the earlier `v1.0.2` edition.
+Start from a clean checkout of tag `v1.0.4` (or save `git rev-parse HEAD` and compare it to a trusted revision). Use [the historical tree](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/tree/e56ee3cfc190b6de0285f91f9fd31d302dd84fb4) to reproduce the earlier `v1.0.2` edition.
 
 With Python 3.12, pytest, Hypothesis, elan and GNU coreutils available, run the following at the root.
 

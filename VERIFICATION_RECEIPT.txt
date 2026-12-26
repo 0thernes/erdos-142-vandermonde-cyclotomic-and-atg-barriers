@@ -1,4 +1,4 @@
-26 December 2026 release v1.0.3 (packaging 9ee0db46907147f503b484c1071e0177ca4b9bb9)
+26 December 2026 release v1.0.4 (packaging 9ee0db46907147f503b484c1071e0177ca4b9bb9; fixes v1.0.3 .gitignore hygiene)
 Replayed the complete 6-checker Lean 4.35.0 suite on the 42-report v1.0.3 Lean
 sources (lean/MULTI_KERNEL_AUDIT.json): lean (1.59s), VerifyAxioms strict 42/42
 reports (1.84s; audit_lean.py PASS), leanchecker --fresh (80.75s),

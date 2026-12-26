@@ -2,6 +2,10 @@
 
 All notable changes to `erdos-142-vandermonde-cyclotomic-and-atg-barriers` are documented in this file.
 
+## [1.0.4] - 2026-12-26
+### Fixed
+- Added `.hypothesis/`, `.mypy_cache/`, and `.ruff_cache/` to `.gitignore`, removed three untracked `.hypothesis/constants/*` cache files inadvertently staged in `v1.0.3`, and regenerated the exact 83-file `CHECKSUMS.sha256` manifest so all CI verification gates (`verify-python-and-lean`, cross-OS `pytest`/`ruff`/`mypy`, `Gitleaks`, and SLSA provenance) pass green.
+
 ## [1.0.3] - 2026-12-26
 ### Released & Re-Audited
 - Formalized the 20 December 2026 working revision as tagged release `v1.0.3`, bundling the revised 42-declaration Lean 4.35.0 suite (`floor_third_remainder`, `cubic_block_identity`, `floor_and_adjacent_norms`), updated AMS-LaTeX PDF (`1,017,493` bytes) & clean-room arXiv tarball (`772,650` bytes), integer Tier-6 ceiling checks (`tests/test_revision.py`), and required Linux `ruff` + `mypy --check-untyped-defs` CI gates.

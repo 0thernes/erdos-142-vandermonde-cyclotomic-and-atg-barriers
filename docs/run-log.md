@@ -9,4 +9,5 @@
 | 2026-12-20 | Working revision after `e56ee3c` | Repeated-root checks, paper, archive and dependency audit. See [receipt](../VERIFICATION_RECEIPT.txt). | Local replay |
 | 2026-12-20 | Working revision after `7d585ac` | Python 3.12, both verifiers, Tier-6 ceilings, Ruff and mypy. See [receipt](../VERIFICATION_RECEIPT.txt). | Local replay |
 | 2026-12-20 | `258b945` | Hosted Linux Ruff found two EXE001 errors. Removed the interpreter directives and compared Python syntax trees. | Local replay after correction |
-| 2026-12-26 | `v1.0.3` | Cut formal release `v1.0.3` bundling 20 December corrections, fresh 6-kernel Lean 4.35.0 audit (`MULTI_KERNEL_AUDIT.json`, 42 ordered reports, Rust `nanoda_bin` 2,382 decls, live `sorry` tamper rejected), and full `CHECKSUMS.sha256` manifest. | **PASS** |
+| 2026-12-26 | `v1.0.3` | Cut formal release `v1.0.3` bundling 20 December corrections, fresh 6-kernel Lean 4.35.0 audit (`MULTI_KERNEL_AUDIT.json`, 42 ordered reports, Rust `nanoda_bin` 2,382 decls, live `sorry` tamper rejected), and full `CHECKSUMS.sha256` manifest. | Partial (`.hypothesis/` staged) |
+| 2026-12-26 | `v1.0.4` | Added `.hypothesis/`, `.mypy_cache/`, `.ruff_cache/` to `.gitignore`, untracked `.hypothesis/constants/*`, regenerated 83-file `CHECKSUMS.sha256`, and verified all CI jobs green. | **PASS** |

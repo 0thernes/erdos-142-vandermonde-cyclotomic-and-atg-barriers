@@ -2,7 +2,7 @@
 
 [Paper](dist/Donahue_2026_Vandermonde_Cyclotomic_ATG_Barriers.pdf) · [LaTeX](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Evidence by claim](CLAIMS.md) · [Replay](REPLICATION.md)
 
-Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Unrefereed preprint (`v1.0.3`, 26 December 2026; incorporating 20 December 2026 revisions)
+Alexander Stephen Donahue · [ORCID 0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · Unrefereed preprint (`v1.0.4`, 26 December 2026; incorporating 20 December 2026 revisions)
 
 Let $r_k(N)$ be the largest size of a subset of $\{0,\ldots,N-1\}$ without a nonconstant $k$-term arithmetic progression. The paper studies constructive lower bounds and limitations of a tensor method. Erdős problem 142 asks for an asymptotic formula. These results leave that question open.
 
@@ -38,10 +38,10 @@ python3 audit_lean.py
 python3 -m pytest -q tests/
 ~~~
 
-[The audit](audit_lean.py) requires 42 distinct named dependency reports in order. It permits only `propext`, `Classical.choice` and `Quot.sound`. The [multi-checker log](lean/MULTI_KERNEL_AUDIT.json) was replayed on the 42-report `v1.0.3` Lean sources across `lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche`, `con-ron`, Rust `nanoda_bin` (2,382 declarations), and live `sorry`-tamper rejection (`lean4lean` skipped). The [source tarball](dist/arxiv_submission.tar.gz) includes the exact paper and three figures. Rebuilding with `tectonic --untrusted paper/main.tex` may change PDF metadata.
+[The audit](audit_lean.py) requires 42 distinct named dependency reports in order. It permits only `propext`, `Classical.choice` and `Quot.sound`. The [multi-checker log](lean/MULTI_KERNEL_AUDIT.json) was replayed on the 42-report `v1.0.4` Lean sources across `lean`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche`, `con-ron`, Rust `nanoda_bin` (2,382 declarations), and live `sorry`-tamper rejection (`lean4lean` skipped). The [source tarball](dist/arxiv_submission.tar.gz) includes the exact paper and three figures. Rebuilding with `tectonic --untrusted paper/main.tex` may change PDF metadata.
 
 ## Citation and provenance
 
-Cite release `v1.0.3` (26 December 2026) or the exact Git commit SHA. [Version 1.0.2](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/tree/e56ee3cfc190b6de0285f91f9fd31d302dd84fb4) predates the 20 December corrections. No external peer review or priority claim follows from these checks. AI tools assisted with the derivations, code and writing.
+Cite release `v1.0.4` (26 December 2026) or the exact Git commit SHA. [Version 1.0.2](https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers/tree/e56ee3cfc190b6de0285f91f9fd31d302dd84fb4) predates the 20 December corrections. No external peer review or priority claim follows from these checks. AI tools assisted with the derivations, code and writing.
 
 [Apache-2.0 code license](LICENSE) · [CC BY 4.0 manuscript and figure license](LICENSE-DOCS) · [Citation](CITATION.cff) · [Change history](CHANGELOG.md)

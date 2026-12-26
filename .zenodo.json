@@ -2,7 +2,7 @@
   "title": "Repeated-Root Vandermonde-Cyclotomic Towers, Tier-6 Lower Bounds (33 <= k <= 64), and Euclidean Spectral-Width Barriers for Erdős Problem #142",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publication_date": "2026-12-26",
   "description": "Standalone Lean 4.35.0 development and paper on repeated-root polynomial estimates, Tier-6 Rankin coefficient comparisons and arithmetic tensor geometry. The analytic arguments and finite ray enumeration are separate from the formalized arithmetic.",
   "creators": [
